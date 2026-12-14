@@ -1,0 +1,10 @@
+# Map SH17 class names to Vigil classes. Anything not listed (or mapped to null) is dropped.
+# Matching is by name, read from the source dataset's data.yaml, so index order does not matter.
+# Check the names against your downloaded copy: `python scripts/prepare_dataset.py --list-classes ...`
+person: person
+face: face
+hands: hands
+face-mask-medical: mask
+gloves: gloves
+medical-suit: coverall
+safety-suit: coverall

@@ -1,0 +1,11 @@
+[project]
+name = "vigil"
+version = "0.1.0"
+description = "Video PPE compliance monitor: YOLOv8 + ByteTrack + deterministic rules + LLM reporting"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["vigil"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

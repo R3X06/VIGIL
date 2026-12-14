@@ -1,0 +1,14 @@
+# Template for a Roboflow Universe PPE export (YOLOv8 format). Class names differ between
+# projects; run `python scripts/prepare_dataset.py --list-classes --src <export dir>` and edit.
+Person: person
+person: person
+Mask: mask
+mask: mask
+Gloves: gloves
+gloves: gloves
+Coverall: coverall
+coverall: coverall
+# Datasets that only label the *absence* of gear ("NO-Mask") are not compatible with
+# Vigil's presence-based rules without changes; drop those classes.
+NO-Mask: null
+NO-Gloves: null

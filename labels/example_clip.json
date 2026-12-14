@@ -1,0 +1,8 @@
+{
+  "clip": "clip01.mp4",
+  "duration_s": 24.0,
+  "violations": [
+    {"item": "mask", "start_s": 3.2, "end_s": 9.8, "person": "A"},
+    {"item": "gloves", "start_s": 0.0, "end_s": 24.0, "person": "B", "note": "bare hands the whole clip"}
+  ]
+}

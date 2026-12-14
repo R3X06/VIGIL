@@ -1,0 +1,56 @@
+# Vigil runtime configuration. Every number that changes a decision lives here,
+# so METRICS.md can record exactly which settings produced which results.
+
+# Class names the fine-tuned detector emits (must match data/vigil.yaml `names`).
+classes: [person, face, hands, mask, gloves, coverall]
+
+person_class: person
+
+# Required gear. `evidence` is the body part that must be visible before a
+# missing item counts: a person facing away (no face) is not a mask violation,
+# a person whose hands are out of frame is not a glove violation.
+# `evidence: null` means the person box itself is the evidence.
+required_gear:
+  mask:     {evidence: face}
+  gloves:   {evidence: hands}
+  coverall: {evidence: null}
+
+detector:
+  weights: runs/vigil/yolov8s_ppe/weights/best.pt
+  conf: 0.35          # box confidence floor
+  iou: 0.5            # NMS IoU
+  imgsz: 640
+  tracker: bytetrack.yaml
+
+association:
+  # A gear/body-part box belongs to the person whose box covers the largest
+  # share of the gear box's area, if that share is at least this much.
+  min_ioa: 0.5
+
+rules:
+  open_after_frames: 8     # N: consecutive "missing" frames before a violation opens
+  close_after_frames: 8    # consecutive "present" frames before it closes
+  lost_track_frames: 30    # a track unseen this long closes its open events
+  # Frames where the evidence part isn't visible neither advance nor reset a streak.
+
+evaluation:
+  # Event matching: a predicted event matches a hand-labelled one of the same
+  # item if their temporal IoU is at least this much.
+  min_tiou: 0.3
+  # Window size used for the YOLO vs VLM comparison (both reduced to
+  # "was there a violation of item X in this window?").
+  window_s: 2.0
+
+llm:
+  model: claude-opus-5-5
+  effort: medium
+  # Server-side refusal fallback (beta). Set false to send plain requests.
+  use_fallbacks: true
+  # USD per million tokens, used only for the cost column in METRICS.md.
+  # Check current pricing before quoting these numbers anywhere.
+  price_in_per_mtok: 4.00
+  price_out_per_mtok: 20.00
+
+vlm_baseline:
+  frames_per_window: 1
+  max_image_side: 768

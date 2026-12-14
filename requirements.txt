@@ -1,0 +1,15 @@
+# Core
+ultralytics>=8.3        # YOLOv8 + ByteTrack, pulls in torch/torchvision
+lap>=0.5.12             # ByteTrack's assignment solver (ultralytics otherwise auto-installs it mid-run)
+opencv-python>=4.9
+numpy
+PyYAML
+anthropic>=0.115
+pydantic>=2
+imageio-ffmpeg          # bundled ffmpeg so the demo can re-encode video to H.264
+
+# Demo
+streamlit>=1.40
+
+# Tests
+pytest
