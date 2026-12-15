@@ -11,3 +11,6 @@ clips/
 *.onnx
 
 # Keep artifacts/*.json (they back METRICS.md); ignore big images if you prefer
+
+*.zip
+data/
