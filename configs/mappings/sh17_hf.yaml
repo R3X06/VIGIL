@@ -1,0 +1,14 @@
+# SH17 as re-exported by Roboflow and mirrored on Hugging Face (fathansanum/SH-17-Dataset).
+# That export names its classes "0".."16", and NOT in SH17's documented order.
+# This mapping was set by inspecting sample crops of every class (2026-12-15):
+#   0 person, 1 ear, 2 helmet, 3 hands, 4 head, 5 medical-suit, 6 shoes, 7 safety-suit,
+#   8 safety-vest, 9 ear-mufs, 10 face, 11 face-guard, 12 face-mask-medical, 13 foot,
+#   14 tools, 15 glasses, 16 gloves
+# Convert first: python scripts/coco_to_yolo.py --src datasets/raw/sh17_hf/SH17-dataset-1 --out datasets/raw/sh17_yolo
+"0": person
+"10": face
+"3": hands
+"12": mask
+"16": gloves
+"5": coverall
+"7": coverall

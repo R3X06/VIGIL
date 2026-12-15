@@ -6,6 +6,7 @@ numpy
 PyYAML
 anthropic>=0.115
 pydantic>=2
+huggingface_hub         # dataset download
 imageio-ffmpeg          # bundled ffmpeg so the demo can re-encode video to H.264
 
 # Demo
