@@ -35,13 +35,17 @@ def main() -> None:
     ap.add_argument("--data", default=str(ROOT / "data" / "vigil.yaml"))
     ap.add_argument("--split", default="test")
     ap.add_argument("--device", default=None)
+    ap.add_argument("--out", default="detector_metrics.json",
+                    help="file name under artifacts/; the confusion-matrix images are only copied for the default")
+    ap.add_argument("--imgsz", type=int, default=None, help="default: the size the weights were trained at")
     args = ap.parse_args()
 
     from ultralytics import YOLO
 
     model = YOLO(args.weights)
+    kw = {"imgsz": args.imgsz} if args.imgsz else {}
     m = model.val(data=args.data, split=args.split, device=args.device, plots=True,
-                  project=str(ROOT / "runs" / "vigil_eval"), name=args.split, exist_ok=True)
+                  project=str(ROOT / "runs" / "vigil_eval"), name=Path(args.out).stem, exist_ok=True, **kw)
     box = m.box
     names = model.names
     per_class = {}
@@ -68,12 +72,13 @@ def main() -> None:
     }
     art = ROOT / "artifacts"
     art.mkdir(exist_ok=True)
-    (art / "detector_metrics.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
-    for fname in ("confusion_matrix_normalized.png", "confusion_matrix.png"):
-        src = Path(m.save_dir) / fname
-        if src.exists():
-            shutil.copy2(src, art / fname)
-    print(f"mAP@50={out['map50']:.3f}  mAP@50-95={out['map50_95']:.3f}  -> artifacts/detector_metrics.json")
+    (art / args.out).write_text(json.dumps(out, indent=2), encoding="utf-8")
+    if args.out == "detector_metrics.json":
+        for fname in ("confusion_matrix_normalized.png", "confusion_matrix.png"):
+            src = Path(m.save_dir) / fname
+            if src.exists():
+                shutil.copy2(src, art / fname)
+    print(f"mAP@50={out['map50']:.3f}  mAP@50-95={out['map50_95']:.3f}  -> artifacts/{args.out}")
 
 
 if __name__ == "__main__":

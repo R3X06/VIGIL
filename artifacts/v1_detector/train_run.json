@@ -1,0 +1,10 @@
+{
+  "base_model": "yolov8s.pt",
+  "epochs": 60,
+  "imgsz": 640,
+  "batch": 16,
+  "seed": 0,
+  "data": "/content/VIGIL/data/vigil.yaml",
+  "run_dir": "/content/VIGIL/runs/vigil/yolov8s_ppe",
+  "best_weights": "/content/VIGIL/runs/vigil/yolov8s_ppe/weights/best.pt"
+}

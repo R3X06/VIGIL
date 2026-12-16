@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-16T06:39:27+00:00",
+  "source": "datasets/raw/cppe5_yolo",
+  "weights": "runs/vigil/yolov8s_ppe/weights/best.pt",
+  "conf": 0.5,
+  "glove_ioa": 0.3,
+  "images": 1029,
+  "added": {
+    "person": 1535,
+    "hands": 539,
+    "face": 159
+  },
+  "hands_dropped_on_labelled_gloves": 182
+}

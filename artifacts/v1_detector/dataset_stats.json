@@ -1,0 +1,39 @@
+{
+  "source": "datasets/raw/sh17_yolo",
+  "mapping": "configs/mappings/sh17_hf.yaml",
+  "splits": {
+    "train": {
+      "images": 5670,
+      "boxes": {
+        "hands": 11131,
+        "coverall": 268,
+        "person": 9477,
+        "face": 6271,
+        "gloves": 1943,
+        "mask": 478
+      }
+    },
+    "val": {
+      "images": 1619,
+      "boxes": {
+        "gloves": 553,
+        "person": 2789,
+        "face": 1824,
+        "hands": 3163,
+        "mask": 107,
+        "coverall": 78
+      }
+    },
+    "test": {
+      "images": 810,
+      "boxes": {
+        "face": 855,
+        "gloves": 294,
+        "hands": 1555,
+        "person": 1536,
+        "mask": 85,
+        "coverall": 51
+      }
+    }
+  }
+}

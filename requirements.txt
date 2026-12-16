@@ -7,6 +7,8 @@ PyYAML
 anthropic>=0.115
 pydantic>=2
 huggingface_hub         # dataset download
+pandas                  # CPPE-5 ships as parquet (scripts/cppe5_to_yolo.py)
+pyarrow
 imageio-ffmpeg          # bundled ffmpeg so the demo can re-encode video to H.264
 
 # Demo

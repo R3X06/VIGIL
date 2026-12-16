@@ -1,0 +1,9 @@
+# CPPE-5 (scripts/cppe5_to_yolo.py) after scripts/pseudo_label.py added person/face/hands.
+# Face_Shield and Goggles are not Vigil classes and are dropped.
+# Coverall in CPPE-5 includes medical gowns, which matches how the evaluation clips are labelled.
+Coverall: coverall
+Gloves: gloves
+Mask: mask
+person: person
+face: face
+hands: hands
