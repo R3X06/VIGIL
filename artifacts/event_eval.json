@@ -1,45 +1,55 @@
 {
-  "generated_at": "2026-12-16T05:41:07+00:00",
+  "generated_at": "2026-12-16T06:03:55+00:00",
   "min_tiou": 0.3,
   "window_s": 2.0,
   "rules": {
-    "open_after_frames": 8,
-    "close_after_frames": 8,
-    "lost_track_frames": 30
+    "open_after_s": 0.5,
+    "close_after_s": 1.0,
+    "lost_track_s": 2.0,
+    "end_policy": "resolved"
   },
+  "tracking": {
+    "stitch": {
+      "enabled": true,
+      "max_gap_s": 2.0,
+      "min_iou": 0.3,
+      "max_center_dist": 0.5
+    }
+  },
+  "id_merges": 18,
   "n_clips": 9,
   "event_level": {
     "mask": {
       "tp": 4,
-      "fp": 3,
+      "fp": 2,
       "fn": 0,
-      "precision": 0.5714285714285714,
+      "precision": 0.6666666666666666,
       "recall": 1.0,
-      "f1": 0.7272727272727273
+      "f1": 0.8
     },
     "gloves": {
-      "tp": 3,
-      "fp": 16,
-      "fn": 1,
-      "precision": 0.15789473684210525,
-      "recall": 0.75,
-      "f1": 0.2608695652173913
+      "tp": 4,
+      "fp": 7,
+      "fn": 0,
+      "precision": 0.36363636363636365,
+      "recall": 1.0,
+      "f1": 0.5333333333333333
     },
     "coverall": {
       "tp": 4,
-      "fp": 31,
+      "fp": 14,
       "fn": 0,
-      "precision": 0.11428571428571428,
+      "precision": 0.2222222222222222,
       "recall": 1.0,
-      "f1": 0.20512820512820512
+      "f1": 0.3636363636363636
     },
     "all": {
-      "tp": 11,
-      "fp": 50,
-      "fn": 1,
-      "precision": 0.18032786885245902,
-      "recall": 0.9166666666666666,
-      "f1": 0.3013698630136986
+      "tp": 12,
+      "fp": 23,
+      "fn": 0,
+      "precision": 0.34285714285714286,
+      "recall": 1.0,
+      "f1": 0.5106382978723404
     }
   },
   "window_level": {
@@ -54,34 +64,34 @@
       "accuracy": 0.9619047619047619
     },
     "gloves": {
-      "tp": 22,
-      "fp": 35,
-      "fn": 13,
-      "precision": 0.38596491228070173,
-      "recall": 0.6285714285714286,
-      "f1": 0.4782608695652174,
-      "tn": 35,
-      "accuracy": 0.5428571428571428
+      "tp": 35,
+      "fp": 30,
+      "fn": 0,
+      "precision": 0.5384615384615384,
+      "recall": 1.0,
+      "f1": 0.7000000000000001,
+      "tn": 40,
+      "accuracy": 0.7142857142857143
     },
     "coverall": {
       "tp": 44,
-      "fp": 55,
+      "fp": 52,
       "fn": 0,
-      "precision": 0.4444444444444444,
+      "precision": 0.4583333333333333,
       "recall": 1.0,
-      "f1": 0.6153846153846153,
-      "tn": 6,
-      "accuracy": 0.47619047619047616
+      "f1": 0.6285714285714286,
+      "tn": 9,
+      "accuracy": 0.5047619047619047
     },
     "all": {
-      "tp": 103,
-      "fp": 94,
-      "fn": 13,
-      "precision": 0.5228426395939086,
-      "recall": 0.8879310344827587,
-      "f1": 0.6581469648562301,
-      "tn": 105,
-      "accuracy": 0.6603174603174603
+      "tp": 116,
+      "fp": 86,
+      "fn": 0,
+      "precision": 0.5742574257425742,
+      "recall": 1.0,
+      "f1": 0.7295597484276729,
+      "tn": 113,
+      "accuracy": 0.726984126984127
     }
   },
   "clips": [
@@ -89,7 +99,7 @@
       "clip": "pexels_31522468",
       "duration_s": 23.6,
       "gt_events": 0,
-      "pred_events": 6,
+      "pred_events": 2,
       "event_counts": {
         "mask": {
           "tp": 0,
@@ -109,7 +119,7 @@
         },
         "coverall": {
           "tp": 0,
-          "fp": 6,
+          "fp": 2,
           "fn": 0,
           "precision": 0.0,
           "recall": null,
@@ -117,7 +127,7 @@
         },
         "all": {
           "tp": 0,
-          "fp": 6,
+          "fp": 2,
           "fn": 0,
           "precision": 0.0,
           "recall": null,
@@ -128,32 +138,12 @@
         {
           "item": "coverall",
           "start_s": 0.0,
-          "end_s": 6.58
-        },
-        {
-          "item": "coverall",
-          "start_s": 7.78,
-          "end_s": 8.26
+          "end_s": 8.34
         },
         {
           "item": "coverall",
           "start_s": 9.68,
-          "end_s": 10.9
-        },
-        {
-          "item": "coverall",
-          "start_s": 11.46,
-          "end_s": 13.74
-        },
-        {
-          "item": "coverall",
-          "start_s": 14.38,
-          "end_s": 16.5
-        },
-        {
-          "item": "coverall",
-          "start_s": 16.6,
-          "end_s": 23.42
+          "end_s": 23.54
         }
       ],
       "missed": [],
@@ -163,7 +153,7 @@
       "clip": "pexels_31522469",
       "duration_s": 22.4,
       "gt_events": 0,
-      "pred_events": 6,
+      "pred_events": 1,
       "event_counts": {
         "mask": {
           "tp": 0,
@@ -183,7 +173,7 @@
         },
         "coverall": {
           "tp": 0,
-          "fp": 6,
+          "fp": 1,
           "fn": 0,
           "precision": 0.0,
           "recall": null,
@@ -191,7 +181,7 @@
         },
         "all": {
           "tp": 0,
-          "fp": 6,
+          "fp": 1,
           "fn": 0,
           "precision": 0.0,
           "recall": null,
@@ -201,32 +191,7 @@
       "false_positives": [
         {
           "item": "coverall",
-          "start_s": 0.12,
-          "end_s": 1.4
-        },
-        {
-          "item": "coverall",
-          "start_s": 0.54,
-          "end_s": 0.76
-        },
-        {
-          "item": "coverall",
-          "start_s": 4.84,
-          "end_s": 5.34
-        },
-        {
-          "item": "coverall",
-          "start_s": 5.8,
-          "end_s": 13.42
-        },
-        {
-          "item": "coverall",
-          "start_s": 13.8,
-          "end_s": 18.12
-        },
-        {
-          "item": "coverall",
-          "start_s": 18.88,
+          "start_s": 6.06,
           "end_s": 21.72
         }
       ],
@@ -237,7 +202,7 @@
       "clip": "pexels_6197562",
       "duration_s": 28.8,
       "gt_events": 0,
-      "pred_events": 14,
+      "pred_events": 6,
       "event_counts": {
         "mask": {
           "tp": 0,
@@ -249,7 +214,7 @@
         },
         "gloves": {
           "tp": 0,
-          "fp": 9,
+          "fp": 3,
           "fn": 0,
           "precision": 0.0,
           "recall": null,
@@ -257,7 +222,7 @@
         },
         "coverall": {
           "tp": 0,
-          "fp": 5,
+          "fp": 3,
           "fn": 0,
           "precision": 0.0,
           "recall": null,
@@ -265,7 +230,7 @@
         },
         "all": {
           "tp": 0,
-          "fp": 14,
+          "fp": 6,
           "fn": 0,
           "precision": 0.0,
           "recall": null,
@@ -275,68 +240,28 @@
       "false_positives": [
         {
           "item": "coverall",
-          "start_s": 0.0,
-          "end_s": 4.2
+          "start_s": 0.92,
+          "end_s": 5.08
         },
         {
           "item": "gloves",
-          "start_s": 1.36,
-          "end_s": 4.04
+          "start_s": 2.32,
+          "end_s": 15.44
         },
         {
           "item": "coverall",
-          "start_s": 4.28,
-          "end_s": 5.04
-        },
-        {
-          "item": "gloves",
-          "start_s": 6.16,
-          "end_s": 7.84
-        },
-        {
-          "item": "gloves",
-          "start_s": 9.04,
-          "end_s": 9.56
-        },
-        {
-          "item": "coverall",
-          "start_s": 10.2,
-          "end_s": 10.52
-        },
-        {
-          "item": "gloves",
-          "start_s": 10.84,
-          "end_s": 12.04
-        },
-        {
-          "item": "gloves",
-          "start_s": 13.04,
-          "end_s": 14.92
-        },
-        {
-          "item": "gloves",
-          "start_s": 14.96,
-          "end_s": 15.36
-        },
-        {
-          "item": "coverall",
-          "start_s": 15.6,
+          "start_s": 16.16,
           "end_s": 28.08
         },
         {
           "item": "gloves",
           "start_s": 19.76,
-          "end_s": 20.32
-        },
-        {
-          "item": "gloves",
-          "start_s": 22.64,
-          "end_s": 22.92
+          "end_s": 20.36
         },
         {
           "item": "gloves",
           "start_s": 25.16,
-          "end_s": 26.6
+          "end_s": 26.64
         },
         {
           "item": "coverall",
@@ -390,8 +315,8 @@
       "missed": [],
       "matched_tiou": [
         0.997,
-        0.975,
-        0.402
+        0.988,
+        0.975
       ]
     },
     {
@@ -409,12 +334,12 @@
           "f1": 1.0
         },
         "gloves": {
-          "tp": 0,
-          "fp": 1,
-          "fn": 1,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": null
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
         },
         "coverall": {
           "tp": 1,
@@ -425,30 +350,19 @@
           "f1": 1.0
         },
         "all": {
-          "tp": 2,
-          "fp": 1,
-          "fn": 1,
-          "precision": 0.6666666666666666,
-          "recall": 0.6666666666666666,
-          "f1": 0.6666666666666666
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
         }
       },
-      "false_positives": [
-        {
-          "item": "gloves",
-          "start_s": 2.32,
-          "end_s": 6.72
-        }
-      ],
-      "missed": [
-        {
-          "item": "gloves",
-          "start_s": 2.3,
-          "end_s": 17.1
-        }
-      ],
+      "false_positives": [],
+      "missed": [],
       "matched_tiou": [
         0.996,
+        0.995,
         0.952
       ]
     },
@@ -456,7 +370,7 @@
       "clip": "pexels_8460397",
       "duration_s": 15.6,
       "gt_events": 3,
-      "pred_events": 4,
+      "pred_events": 3,
       "event_counts": {
         "mask": {
           "tp": 1,
@@ -476,44 +390,38 @@
         },
         "coverall": {
           "tp": 1,
-          "fp": 1,
+          "fp": 0,
           "fn": 0,
-          "precision": 0.5,
+          "precision": 1.0,
           "recall": 1.0,
-          "f1": 0.6666666666666666
+          "f1": 1.0
         },
         "all": {
           "tp": 3,
-          "fp": 1,
+          "fp": 0,
           "fn": 0,
-          "precision": 0.75,
+          "precision": 1.0,
           "recall": 1.0,
-          "f1": 0.8571428571428571
+          "f1": 1.0
         }
       },
-      "false_positives": [
-        {
-          "item": "coverall",
-          "start_s": 6.381374999999999,
-          "end_s": 15.598916666666666
-        }
-      ],
+      "false_positives": [],
       "missed": [],
       "matched_tiou": [
         1.0,
         1.0,
-        0.959
+        0.385
       ]
     },
     {
       "clip": "pexels_8540030",
       "duration_s": 19.8,
       "gt_events": 0,
-      "pred_events": 12,
+      "pred_events": 6,
       "event_counts": {
         "mask": {
           "tp": 0,
-          "fp": 2,
+          "fp": 1,
           "fn": 0,
           "precision": 0.0,
           "recall": null,
@@ -521,15 +429,15 @@
         },
         "gloves": {
           "tp": 0,
-          "fp": 2,
+          "fp": 0,
           "fn": 0,
-          "precision": 0.0,
+          "precision": null,
           "recall": null,
           "f1": null
         },
         "coverall": {
           "tp": 0,
-          "fp": 8,
+          "fp": 5,
           "fn": 0,
           "precision": 0.0,
           "recall": null,
@@ -537,7 +445,7 @@
         },
         "all": {
           "tp": 0,
-          "fp": 12,
+          "fp": 6,
           "fn": 0,
           "precision": 0.0,
           "recall": null,
@@ -548,61 +456,31 @@
         {
           "item": "coverall",
           "start_s": 0.0,
-          "end_s": 4.2
+          "end_s": 4.24
         },
         {
           "item": "coverall",
           "start_s": 0.0,
-          "end_s": 4.32
-        },
-        {
-          "item": "gloves",
-          "start_s": 2.84,
-          "end_s": 3.72
+          "end_s": 5.28
         },
         {
           "item": "mask",
-          "start_s": 3.6,
-          "end_s": 4.32
-        },
-        {
-          "item": "mask",
-          "start_s": 4.92,
-          "end_s": 7.72
+          "start_s": 4.4,
+          "end_s": 8.72
         },
         {
           "item": "coverall",
           "start_s": 6.44,
-          "end_s": 7.44
+          "end_s": 9.16
         },
         {
           "item": "coverall",
           "start_s": 6.52,
-          "end_s": 8.24
+          "end_s": 8.72
         },
         {
           "item": "coverall",
-          "start_s": 10.8,
-          "end_s": 19.8
-        },
-        {
-          "item": "coverall",
-          "start_s": 10.88,
-          "end_s": 12.4
-        },
-        {
-          "item": "coverall",
-          "start_s": 13.04,
-          "end_s": 13.72
-        },
-        {
-          "item": "gloves",
-          "start_s": 15.8,
-          "end_s": 19.8
-        },
-        {
-          "item": "coverall",
-          "start_s": 17.0,
+          "start_s": 10.84,
           "end_s": 19.8
         }
       ],
@@ -613,7 +491,7 @@
       "clip": "pexels_8944982",
       "duration_s": 15.6,
       "gt_events": 0,
-      "pred_events": 5,
+      "pred_events": 3,
       "event_counts": {
         "mask": {
           "tp": 0,
@@ -633,7 +511,7 @@
         },
         "coverall": {
           "tp": 0,
-          "fp": 3,
+          "fp": 1,
           "fn": 0,
           "precision": 0.0,
           "recall": null,
@@ -641,7 +519,7 @@
         },
         "all": {
           "tp": 0,
-          "fp": 5,
+          "fp": 3,
           "fn": 0,
           "precision": 0.0,
           "recall": null,
@@ -652,27 +530,17 @@
         {
           "item": "coverall",
           "start_s": 0.0,
-          "end_s": 1.84
+          "end_s": 15.52
         },
         {
           "item": "gloves",
           "start_s": 0.52,
-          "end_s": 10.12
-        },
-        {
-          "item": "coverall",
-          "start_s": 2.2,
-          "end_s": 9.2
-        },
-        {
-          "item": "coverall",
-          "start_s": 9.72,
-          "end_s": 13.6
+          "end_s": 10.16
         },
         {
           "item": "gloves",
           "start_s": 11.24,
-          "end_s": 14.36
+          "end_s": 15.52
         }
       ],
       "missed": [],
@@ -721,7 +589,7 @@
         {
           "item": "gloves",
           "start_s": 0.0,
-          "end_s": 16.32
+          "end_s": 20.12
         },
         {
           "item": "coverall",
@@ -736,7 +604,7 @@
         {
           "item": "mask",
           "start_s": 8.12,
-          "end_s": 19.6
+          "end_s": 20.12
         },
         {
           "item": "coverall",
@@ -746,7 +614,7 @@
       ],
       "missed": [],
       "matched_tiou": [
-        0.674,
+        0.973,
         0.636,
         0.55
       ]

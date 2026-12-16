@@ -1,23 +1,29 @@
+from dataclasses import replace
+
 import pytest
 
 from helpers import FULL, frame
-from vigil.config import GearRule, RulesConfig, load_config
+from vigil.config import GearRule, RulesConfig, StitchConfig, load_config
 from vigil.pipeline import run_on_detections
 from vigil.rules import FrameState, RulesEngine, frame_state
 from vigil.types import PersonObservation
 
+# helpers.frame() runs at 10 fps. A run of N frames spans (N-1)/10 s, so open_after_s=0.4
+# means "N=5 missing frames", close_after_s=0.2 means 3 present frames.
 N = 5
+RULES = RulesConfig(open_after_s=0.4, close_after_s=0.2, lost_track_s=1.0, end_policy="resolved")
 
 
 @pytest.fixture
 def cfg():
     c = load_config()
-    c.rules = RulesConfig(open_after_frames=N, close_after_frames=3, lost_track_frames=10)
+    c.rules = RULES
+    c.stitch = StitchConfig(enabled=False)  # rules tests see raw track IDs; stitching is tested separately
     return c
 
 
-def run(cfg, people_per_frame):
-    return run_on_detections([frame(i, people=p) for i, p in enumerate(people_per_frame)], cfg)
+def run(cfg, people_per_frame, fps=10.0):
+    return run_on_detections([frame(i, fps=fps, people=p) for i, p in enumerate(people_per_frame)], cfg)
 
 
 def test_frame_state():
@@ -47,20 +53,54 @@ def test_violation_opens_at_n_and_spans_from_first_missing_frame(cfg):
     assert ev.item == "mask" and ev.track_id == 1
     assert ev.start_frame == 10          # first missing frame, not the alert frame
     assert ev.snapshot_frame == 10 + N - 1
-    assert ev.end_frame == 29            # last missing frame
+    assert ev.end_frame == 30            # resolved: ends when the mask is seen again
     assert ev.missing_frames == 20
     assert ev.closed_by == "gear_seen"
-    assert ev.start_s == pytest.approx(1.0) and ev.end_s == pytest.approx(2.9)
+    assert ev.start_s == pytest.approx(1.0) and ev.end_s == pytest.approx(3.0)
+
+
+def test_last_missing_policy_ends_at_last_missing_frame(cfg):
+    cfg.rules = replace(RULES, end_policy="last_missing")
+    no_mask = FULL - {"mask"}
+    (ev,) = run(cfg, [[(1, FULL)]] * 10 + [[(1, no_mask)]] * 20 + [[(1, FULL)]] * 10)
+    assert ev.end_frame == 29 and ev.end_s == pytest.approx(2.9)
+
+
+def test_resolved_policy_keeps_violation_while_hands_out_of_view(cfg):
+    # bare hands seen for 1 s, then hands leave the frame for 2 s: still non-compliant
+    bare = FULL - {"gloves"}
+    hidden = FULL - {"gloves", "hands"}
+    frames = [[(1, bare)]] * 10 + [[(1, hidden)]] * 20
+    (ev,) = run(cfg, frames)
+    assert ev.item == "gloves" and ev.closed_by == "end_of_video"
+    assert ev.end_frame == 29 and ev.end_s == pytest.approx(2.9)
+    cfg.rules = replace(RULES, end_policy="last_missing")
+    (ev,) = run(cfg, frames)
+    assert ev.end_frame == 9
+
+
+def test_thresholds_mean_the_same_at_any_frame_rate(cfg):
+    # 0.3 s of missing mask never alerts and 1.0 s always does, at 10 fps and at 50 fps
+    no_mask = FULL - {"mask"}
+    for fps in (10.0, 50.0):
+        k = int(fps)
+        short = [[(1, FULL)]] * k + [[(1, no_mask)]] * int(0.3 * fps) + [[(1, FULL)]] * k
+        assert run(cfg, short, fps) == []
+        long = [[(1, FULL)]] * k + [[(1, no_mask)]] * k + [[(1, FULL)]] * k
+        (ev,) = run(cfg, long, fps)
+        assert ev.start_s == pytest.approx(1.0) and ev.end_s == pytest.approx(2.0)
 
 
 def test_unknown_frames_neither_count_nor_reset(cfg):
     # face hidden (no face, no mask) between missing frames: streak should survive and not grow
     no_mask = FULL - {"mask"}
     hidden = FULL - {"mask", "face"}
-    frames = [[(1, no_mask)]] * (N - 2) + [[(1, hidden)]] * 20 + [[(1, no_mask)]] * 2
+    frames = [[(1, no_mask)]] * (N - 2) + [[(1, hidden)]] * 20 + [[(1, no_mask)]] * 4
     (ev,) = run(cfg, frames)
     assert ev.start_frame == 0
-    assert ev.snapshot_frame == (N - 2) + 20 + 1
+    # frames 0-2 give 0.2 s observed; the hidden 2 s add nothing and don't reset it; after the
+    # gap, frame 23 adds 0 (previous frame was hidden), 24 and 25 add 0.1 s each -> 0.4 s at 25
+    assert ev.snapshot_frame == (N - 2) + 20 + 2
 
 
 def test_face_never_visible_never_alerts_mask(cfg):
@@ -69,7 +109,7 @@ def test_face_never_visible_never_alerts_mask(cfg):
 
 
 def test_brief_gear_flicker_does_not_close(cfg):
-    # close_after_frames=3: two frames of mask in the middle should not split the event
+    # close_after_s=0.2 (3 frames): two frames of mask in the middle should not split the event
     no_mask = FULL - {"mask"}
     frames = [[(1, no_mask)]] * 10 + [[(1, FULL)]] * 2 + [[(1, no_mask)]] * 10
     (ev,) = run(cfg, frames)
@@ -109,8 +149,13 @@ def test_reopens_after_close(cfg):
 
 
 def test_update_returns_opened_events_once():
-    eng = RulesEngine([GearRule("coverall", None)], RulesConfig(2, 2, 10))
+    eng = RulesEngine([GearRule("coverall", None)], RulesConfig(open_after_s=0.1, close_after_s=0.1, lost_track_s=1.0))
     obs = [PersonObservation(7, (0, 0, 1, 1), 1.0, set())]
     assert eng.update(0, 0.0, obs) == []
     assert len(eng.update(1, 0.1, obs)) == 1
     assert eng.update(2, 0.2, obs) == []
+
+
+def test_bad_end_policy_is_rejected():
+    with pytest.raises(ValueError):
+        RulesConfig(end_policy="whenever")

@@ -1,0 +1,168 @@
+{
+  "note": "v1 is the frozen first run. The other rows re-apply the rules to the detections saved by the current run; each adds one change to the row above. The thresholds were set before re-running, but these are the same 9 clips the v1 errors were diagnosed on, so treat the gain as in-sample until confirmed on held-out clips.",
+  "n_clips": 9,
+  "rows": [
+    {
+      "name": "v1: 8-frame thresholds, end at last missing frame",
+      "all": {
+        "tp": 11,
+        "fp": 50,
+        "fn": 1,
+        "precision": 0.18032786885245902,
+        "recall": 0.9166666666666666,
+        "f1": 0.3013698630136986
+      },
+      "source": "artifacts/v1_frame_rules/event_eval.json"
+    },
+    {
+      "name": "seconds thresholds",
+      "rules": {
+        "open_after_s": 0.5,
+        "close_after_s": 1.0,
+        "lost_track_s": 2.0,
+        "end_policy": "last_missing"
+      },
+      "stitch": {
+        "enabled": false,
+        "max_gap_s": 2.0,
+        "min_iou": 0.3,
+        "max_center_dist": 0.5
+      },
+      "id_merges": 0,
+      "all": {
+        "tp": 11,
+        "fp": 31,
+        "fn": 1,
+        "precision": 0.2619047619047619,
+        "recall": 0.9166666666666666,
+        "f1": 0.4074074074074074
+      },
+      "by_item": {
+        "mask": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "gloves": {
+          "tp": 3,
+          "fp": 11,
+          "fn": 1,
+          "precision": 0.21428571428571427,
+          "recall": 0.75,
+          "f1": 0.3333333333333333
+        },
+        "coverall": {
+          "tp": 4,
+          "fp": 18,
+          "fn": 0,
+          "precision": 0.18181818181818182,
+          "recall": 1.0,
+          "f1": 0.3076923076923077
+        }
+      }
+    },
+    {
+      "name": "+ events last until resolved",
+      "rules": {
+        "open_after_s": 0.5,
+        "close_after_s": 1.0,
+        "lost_track_s": 2.0,
+        "end_policy": "resolved"
+      },
+      "stitch": {
+        "enabled": false,
+        "max_gap_s": 2.0,
+        "min_iou": 0.3,
+        "max_center_dist": 0.5
+      },
+      "id_merges": 0,
+      "all": {
+        "tp": 12,
+        "fp": 30,
+        "fn": 0,
+        "precision": 0.2857142857142857,
+        "recall": 1.0,
+        "f1": 0.4444444444444445
+      },
+      "by_item": {
+        "mask": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "gloves": {
+          "tp": 4,
+          "fp": 10,
+          "fn": 0,
+          "precision": 0.2857142857142857,
+          "recall": 1.0,
+          "f1": 0.4444444444444445
+        },
+        "coverall": {
+          "tp": 4,
+          "fp": 18,
+          "fn": 0,
+          "precision": 0.18181818181818182,
+          "recall": 1.0,
+          "f1": 0.3076923076923077
+        }
+      }
+    },
+    {
+      "name": "+ track-ID stitching (v2, current config)",
+      "rules": {
+        "open_after_s": 0.5,
+        "close_after_s": 1.0,
+        "lost_track_s": 2.0,
+        "end_policy": "resolved"
+      },
+      "stitch": {
+        "enabled": true,
+        "max_gap_s": 2.0,
+        "min_iou": 0.3,
+        "max_center_dist": 0.5
+      },
+      "id_merges": 18,
+      "all": {
+        "tp": 12,
+        "fp": 23,
+        "fn": 0,
+        "precision": 0.34285714285714286,
+        "recall": 1.0,
+        "f1": 0.5106382978723404
+      },
+      "by_item": {
+        "mask": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "gloves": {
+          "tp": 4,
+          "fp": 7,
+          "fn": 0,
+          "precision": 0.36363636363636365,
+          "recall": 1.0,
+          "f1": 0.5333333333333333
+        },
+        "coverall": {
+          "tp": 4,
+          "fp": 14,
+          "fn": 0,
+          "precision": 0.2222222222222222,
+          "recall": 1.0,
+          "f1": 0.3636363636363636
+        }
+      }
+    }
+  ]
+}

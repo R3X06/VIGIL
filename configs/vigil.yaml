@@ -27,11 +27,24 @@ association:
   # share of the gear box's area, if that share is at least this much.
   min_ioa: 0.5
 
+tracking:
+  # Repair tracker ID switches: a new track ID that appears where someone vanished
+  # moments ago is treated as the same person (vigil/stitch.py).
+  stitch:
+    enabled: true
+    max_gap_s: 2.0         # how long a person may vanish and still be re-identified
+    min_iou: 0.3           # ...if the new box overlaps the old one this much
+    max_center_dist: 0.5   # ...or its centre is within this fraction of the old box diagonal
+
+# All rule thresholds are in seconds, so they mean the same at any frame rate.
+# v1 used frame counts (8 frames = 0.16 s at 50 fps but 0.33 s at 24 fps); its results
+# are frozen in artifacts/v1_frame_rules/. These v2 values were chosen before re-running.
 rules:
-  open_after_frames: 8     # N: consecutive "missing" frames before a violation opens
-  close_after_frames: 8    # consecutive "present" frames before it closes
-  lost_track_frames: 30    # a track unseen this long closes its open events
-  # Frames where the evidence part isn't visible neither advance nor reset a streak.
+  open_after_s: 0.5        # gear must be missing for 0.5 s before a violation opens
+  close_after_s: 1.0       # gear must be seen for 1 s before it closes (harder to clear than to raise)
+  lost_track_s: 2.0        # a person out of view this long closes their open events
+  end_policy: resolved     # resolved: lasts until fixed or person leaves; last_missing: v1 behaviour
+  # Frames where the evidence part isn't visible neither advance nor break a run.
 
 evaluation:
   # Event matching: a predicted event matches a hand-labelled one of the same

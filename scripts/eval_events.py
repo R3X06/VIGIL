@@ -41,6 +41,8 @@ def evaluate(labels_dir: Path, runs_dir: Path, cfg) -> dict:
     totals: dict[str, PRCounts] = {}
     all_pred_w, all_gt_w, clips = [], [], []
     missing = []
+    run_settings: dict = {}
+    id_merges = 0
     for gt_file in sorted(labels_dir.glob("*.json")):
         ev_file = runs_dir / gt_file.stem / "events.json"
         if not ev_file.exists():
@@ -48,6 +50,12 @@ def evaluate(labels_dir: Path, runs_dir: Path, cfg) -> dict:
             continue
         gt, duration = load_gt(gt_file)
         pred = load_pred(ev_file)
+        doc = json.loads(ev_file.read_text(encoding="utf-8"))
+        id_merges += doc.get("id_merges", 0)
+        settings = {"rules": doc.get("rules"), "tracking": doc.get("tracking")}
+        if run_settings and settings != run_settings:
+            raise SystemExit(f"{ev_file} was produced with different rules than the other clips: re-run them all")
+        run_settings = settings
         counts = event_counts(pred, gt, min_tiou, items)
         merge_counts(totals, counts)
         matches, fps, fns = match_events(pred, gt, min_tiou)
@@ -67,7 +75,9 @@ def evaluate(labels_dir: Path, runs_dir: Path, cfg) -> dict:
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "min_tiou": min_tiou,
         "window_s": window_s,
-        "rules": vars(cfg.rules),
+        "rules": run_settings.get("rules") or vars(cfg.rules),
+        "tracking": run_settings.get("tracking"),
+        "id_merges": id_merges,
         "n_clips": len(clips),
         "event_level": {k: v.to_dict() for k, v in totals.items()},
         "window_level": window_counts(all_pred_w, all_gt_w, items) if clips else None,

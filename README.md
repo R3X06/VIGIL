@@ -28,10 +28,19 @@ For each tracked person and each required item, every frame is one of:
 - **missing**: the item is absent, and its *evidence* part is visible (`face` for mask, `hands` for gloves, the person box for coverall)
 - **unknown**: the evidence part isn't visible, so the frame says nothing. It neither advances nor resets a streak
 
-A violation opens after `open_after_frames` consecutive missing frames and closes after
-`close_after_frames` consecutive present frames, when the track has been gone `lost_track_frames`, or
-at the end of the video. Its time span runs from the first missing frame to the last, not from when
-the alert fired. All of these numbers are in `configs/vigil.yaml`.
+All thresholds are in seconds, so a rule means the same on a 24 fps clip and a 50 fps one.
+A violation opens once the item has been missing for `open_after_s` and closes once it has been
+seen for `close_after_s`, when the person has been out of view for `lost_track_s`, or at the end of
+the video. It starts at the first missing frame, not when the alert fired, and with
+`end_policy: resolved` it lasts until it is seen to be fixed: a worker whose bare hands drop out of
+view is still bare-handed. All of these numbers are in `configs/vigil.yaml`.
+
+Before the rules run, `vigil/stitch.py` repairs tracker ID switches: a new track ID that appears
+where someone vanished moments ago is treated as the same person, so one bad stretch of
+detections doesn't turn into several alerts.
+
+Each video run saves the tracker's raw output to `detections.jsonl`, so rule changes can be
+re-scored on identical detections in seconds (`scripts/ablate_rules.py`).
 
 The evidence rule keeps a person who has turned away from the camera from raising a mask alert.
 

@@ -18,9 +18,22 @@ class GearRule:
 
 @dataclass(frozen=True)
 class RulesConfig:
-    open_after_frames: int = 8
-    close_after_frames: int = 8
-    lost_track_frames: int = 30
+    open_after_s: float = 0.5
+    close_after_s: float = 1.0
+    lost_track_s: float = 2.0
+    end_policy: str = "resolved"  # "resolved" | "last_missing"
+
+    def __post_init__(self):
+        if self.end_policy not in ("resolved", "last_missing"):
+            raise ValueError(f"rules.end_policy must be 'resolved' or 'last_missing', not {self.end_policy!r}")
+
+
+@dataclass(frozen=True)
+class StitchConfig:
+    enabled: bool = True
+    max_gap_s: float = 2.0
+    min_iou: float = 0.3
+    max_center_dist: float = 0.5
 
 
 @dataclass
@@ -30,6 +43,7 @@ class Config:
     gear: list[GearRule]
     rules: RulesConfig
     min_ioa: float
+    stitch: StitchConfig = field(default_factory=StitchConfig)
     detector: dict = field(default_factory=dict)
     evaluation: dict = field(default_factory=dict)
     llm: dict = field(default_factory=dict)
@@ -59,6 +73,7 @@ def load_config(path: str | Path | None = None) -> Config:
         gear=gear,
         rules=RulesConfig(**raw.get("rules", {})),
         min_ioa=float(raw.get("association", {}).get("min_ioa", 0.5)),
+        stitch=StitchConfig(**raw.get("tracking", {}).get("stitch", {})),
         detector=raw.get("detector", {}),
         evaluation=raw.get("evaluation", {}),
         llm=raw.get("llm", {}),

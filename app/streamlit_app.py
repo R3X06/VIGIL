@@ -25,15 +25,17 @@ st.caption("YOLOv8 detects, ByteTrack follows each person, a deterministic rules
 cfg = load_config()
 with st.sidebar:
     st.header("Rules")
-    n_open = st.slider("Open a violation after N missing frames", 1, 60, cfg.rules.open_after_frames)
-    n_close = st.slider("Close after M frames with gear", 1, 60, cfg.rules.close_after_frames)
+    open_s = st.slider("Open a violation after gear is missing for (s)", 0.1, 5.0, float(cfg.rules.open_after_s), 0.1)
+    close_s = st.slider("Close after gear is seen for (s)", 0.1, 5.0, float(cfg.rules.close_after_s), 0.1)
+    stitch_on = st.checkbox("Stitch tracker ID switches", value=cfg.stitch.enabled)
     weights = st.text_input("Weights", cfg.detector["weights"])
     write_llm_report = st.checkbox("Write report with Claude", value=True)
 
 upload = st.file_uploader("Video", type=["mp4", "mov", "avi", "mkv", "webm"])
 if upload and st.button("Run", type="primary"):
     from dataclasses import replace
-    cfg.rules = replace(cfg.rules, open_after_frames=n_open, close_after_frames=n_close)
+    cfg.rules = replace(cfg.rules, open_after_s=open_s, close_after_s=close_s)
+    cfg.stitch = replace(cfg.stitch, enabled=stitch_on)
     work = Path(tempfile.mkdtemp(prefix="vigil_"))
     src = work / upload.name
     src.write_bytes(upload.getbuffer())

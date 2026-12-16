@@ -6,7 +6,7 @@ from vigil.report import build_messages, check_citations, summarize_events, writ
 DOC = {
     "video": "clip.mp4",
     "video_info": {"duration_s": 30.0},
-    "rules": {"open_after_frames": 8},
+    "rules": {"open_after_s": 0.5},
     "required_gear": {"mask": "face"},
     "events": [
         {"event_id": "EVT-0001", "track_id": 1, "item": "mask", "start_s": 1.0, "end_s": 5.0, "duration_s": 4.0, "closed_by": "gear_seen"},
