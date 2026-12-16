@@ -12,7 +12,9 @@ person_class: person
 # `evidence: null` means the person box itself is the evidence.
 required_gear:
   mask:     {evidence: face}
-  gloves:   {evidence: hands}
+  # every_part: true would count one bare hand as missing gloves even if the other is gloved.
+  # Tried after the held-out test: no net gain with the current detector (see METRICS.md 2b).
+  gloves:   {evidence: hands, every_part: false}
   coverall: {evidence: null}
 
 detector:

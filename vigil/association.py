@@ -53,4 +53,5 @@ def associate(
                 best, best_score = p, s
         if best is not None and best_score >= min_ioa:
             best.present.add(det.cls)
+            best.boxes.setdefault(det.cls, []).append(det.box)
     return people

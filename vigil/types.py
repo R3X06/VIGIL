@@ -32,6 +32,7 @@ class PersonObservation:
     box: Box
     conf: float
     present: set[str] = field(default_factory=set)  # gear + body parts associated to this person
+    boxes: dict[str, list[Box]] = field(default_factory=dict)  # the associated boxes, by class
 
 
 @dataclass

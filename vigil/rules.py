@@ -35,6 +35,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 
+from .association import ioa
 from .config import GearRule, RulesConfig
 from .types import PersonObservation, ViolationEvent
 
@@ -48,6 +49,12 @@ class FrameState(str, Enum):
 
 
 def frame_state(obs: PersonObservation, rule: GearRule) -> FrameState:
+    if rule.every_part and rule.evidence is not None:
+        items = obs.boxes.get(rule.item, [])
+        bare = [b for b in obs.boxes.get(rule.evidence, [])
+                if not any(ioa(b, it) >= rule.cover_ioa for it in items)]
+        if bare:
+            return FrameState.MISSING  # at least one visible part (hand) without the item
     if rule.item in obs.present:
         return FrameState.PRESENT
     if rule.evidence is None or rule.evidence in obs.present:

@@ -106,6 +106,44 @@ Errors, for inspection:
 | pexels_9898437 | FP | gloves | 21.7 | 25.7 |
 | pexels_8460397 | missed | coverall | 0.0 | 6.0 |
 
+## 2b. Held-out clips (final test, run once)
+
+6 clips picked and labelled after all tuning above, and run once with the final detector and rules (`labels/heldout/`, labels committed before the run). Same matching as section 2. Rules: open after 0.5 s missing, close after 1.0 s with gear, person gone 2.0 s closes; events end `resolved`.
+
+| item | TP | FP | FN | precision | recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| mask | 4 | 1 | 0 | 0.800 | 1.000 | 0.889 |
+| gloves | 0 | 5 | 2 | 0.000 | 0.000 | – |
+| coverall | 0 | 3 | 0 | 0.000 | – | – |
+| **all** | 4 | 9 | 2 | 0.308 | 0.667 | 0.421 |
+
+Window level (2.0 s windows): F1 0.727.
+
+| clip | kind | item | start s | end s |
+|---|---|---|---:|---:|
+| pexels_32386525 | FP | coverall | 1.9 | 2.6 |
+| pexels_6631330 | FP | coverall | 4.6 | 16.9 |
+| pexels_7231269 | FP | gloves | 7.1 | 8.4 |
+| pexels_7231269 | FP | mask | 25.8 | 33.2 |
+| pexels_8534432 | FP | coverall | 0.0 | 7.9 |
+| pexels_8538942 | FP | gloves | 0.5 | 7.9 |
+| pexels_8538942 | FP | gloves | 0.5 | 8.7 |
+| pexels_8538942 | FP | gloves | 9.9 | 12.2 |
+| pexels_8538942 | FP | gloves | 36.7 | 38.2 |
+| pexels_8538942 | missed | gloves | 0.0 | 47.4 |
+| pexels_8538942 | missed | gloves | 0.0 | 36.0 |
+
+### Follow-up: per-hand gloves rule
+
+Tried after the held-out run showed half-gloved people being scored as gloved. Same saved detections, only the gloves rule changes. The held-out rows are post-hoc: the rule was written after seeing those failures. Result: no net gain. It catches the bare hand, but the detector often labels gloved hands as bare 'hands' without a glove box (translucent latex in pexels_7231269), so false alarms rise. Kept as an option (required_gear.gloves.every_part), off by default.
+
+| clips | gloves rule | TP | FP | FN | F1 | gloves TP/FP/FN | window F1 |
+|---|---|---:|---:|---:|---:|---|---:|
+| tuning (9 clips) | any glove on person = gloved (current) | 11 | 14 | 1 | 0.595 | 4/5/0 | 0.846 |
+| tuning (9 clips) | one bare hand = no gloves | 11 | 14 | 1 | 0.595 | 4/5/0 | 0.834 |
+| held-out (6 clips), post-hoc | any glove on person = gloved (current) | 4 | 9 | 2 | 0.421 | 0/5/2 | 0.727 |
+| held-out (6 clips), post-hoc | one bare hand = no gloves | 5 | 13 | 1 | 0.417 | 1/9/1 | 0.750 |
+
 ## 3. Speed
 
 _Not run yet. Produce it with:_ `python scripts/benchmark_fps.py clips/clip01.mp4 --devices cpu 0`

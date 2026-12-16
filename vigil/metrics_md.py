@@ -135,6 +135,39 @@ def render(art: Path) -> str:
     else:
         out.append(_missing("python scripts/run_video.py clips/ && python scripts/eval_events.py"))
 
+    ho = _load(art, "event_eval_heldout.json")
+    if ho and ho.get("n_clips"):
+        out += ["## 2b. Held-out clips (final test, run once)", "",
+                f"{ho['n_clips']} clips picked and labelled after all tuning above, and run once with the final "
+                f"detector and rules (`labels/heldout/`, labels committed before the run). Same matching as section 2. "
+                f"Rules: {describe_rules(ho['rules'])}.", "",
+                "| item | TP | FP | FN | precision | recall | F1 |", "|---|---:|---:|---:|---:|---:|---:|"]
+        for k, v in ho["event_level"].items():
+            name = f"**{k}**" if k == "all" else k
+            out.append(f"| {name} | {v['tp']} | {v['fp']} | {v['fn']} | {_f(v['precision'])} | {_f(v['recall'])} | {_f(v['f1'])} |")
+        out.append("")
+        wl = ho.get("window_level") or {}
+        if wl.get("all"):
+            out += [f"Window level ({ho['window_s']} s windows): F1 {_f(wl['all']['f1'])}.", ""]
+        errs = [(c["clip"], "FP", e) for c in ho["clips"] for e in c["false_positives"]] + \
+               [(c["clip"], "missed", e) for c in ho["clips"] for e in c["missed"]]
+        if errs:
+            out += ["| clip | kind | item | start s | end s |", "|---|---|---|---:|---:|"]
+            for clip, kind, e in errs:
+                out.append(f"| {clip} | {kind} | {e['item']} | {_f(e['start_s'], 1)} | {_f(e['end_s'], 1)} |")
+            out.append("")
+
+    gx = _load(art, "gloves_rule_experiment.json")
+    if gx:
+        out += ["### Follow-up: per-hand gloves rule", "", gx["note"], "",
+                "| clips | gloves rule | TP | FP | FN | F1 | gloves TP/FP/FN | window F1 |",
+                "|---|---|---:|---:|---:|---:|---|---:|"]
+        for r in gx["rows"]:
+            a, g = r["all"], r["gloves"]
+            out.append(f"| {r['set']} | {r['rule']} | {a['tp']} | {a['fp']} | {a['fn']} | {_f(a['f1'])} | "
+                       f"{g['tp']}/{g['fp']}/{g['fn']} | {_f(r['window_f1'])} |")
+        out.append("")
+
     fps = _load(art, "fps.json")
     out += ["## 3. Speed", ""]
     if fps:

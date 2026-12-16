@@ -159,3 +159,42 @@ def test_update_returns_opened_events_once():
 def test_bad_end_policy_is_rejected():
     with pytest.raises(ValueError):
         RulesConfig(end_policy="whenever")
+
+
+def _obs(boxes):
+    return PersonObservation(1, (0, 0, 500, 500), 1.0, set(boxes), {k: list(v) for k, v in boxes.items()})
+
+
+LEFT, RIGHT = (10.0, 300.0, 60.0, 350.0), (200.0, 300.0, 250.0, 350.0)
+
+
+def test_every_part_one_bare_hand_is_missing():
+    rule = GearRule("gloves", "hands", every_part=True)
+    # right hand gloved (hands box under a gloves box), left hand bare
+    obs = _obs({"hands": [LEFT, RIGHT], "gloves": [RIGHT]})
+    assert frame_state(obs, rule) is FrameState.MISSING
+    # without every_part the same frame counts as gloved (the v1/v2 behaviour)
+    assert frame_state(obs, GearRule("gloves", "hands")) is FrameState.PRESENT
+
+
+def test_every_part_all_hands_covered_is_present():
+    rule = GearRule("gloves", "hands", every_part=True)
+    assert frame_state(_obs({"hands": [LEFT, RIGHT], "gloves": [LEFT, RIGHT]}), rule) is FrameState.PRESENT
+    # gloves seen, hands not separately detected: still present
+    assert frame_state(_obs({"gloves": [LEFT]}), rule) is FrameState.PRESENT
+    # nothing visible: unknown
+    assert frame_state(_obs({}), rule) is FrameState.UNKNOWN
+
+
+def test_every_part_tolerates_offset_glove_box():
+    rule = GearRule("gloves", "hands", every_part=True, cover_ioa=0.3)
+    shifted = (25.0, 300.0, 75.0, 350.0)  # glove box covers 70% of the hand box
+    assert frame_state(_obs({"hands": [LEFT], "gloves": [shifted]}), rule) is FrameState.PRESENT
+
+
+def test_association_keeps_boxes():
+    from vigil.association import associate
+    from vigil.types import Detection
+    dets = [Detection("person", (0, 0, 500, 500), 0.9, 3), Detection("hands", LEFT, 0.8), Detection("hands", RIGHT, 0.8)]
+    (p,) = associate(dets, "person")
+    assert p.boxes["hands"] == [LEFT, RIGHT] and p.present == {"hands"}

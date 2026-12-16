@@ -14,6 +14,10 @@ DEFAULT_CONFIG = ROOT / "configs" / "vigil.yaml"
 class GearRule:
     item: str
     evidence: str | None  # body-part class that must be visible, or None
+    # every_part: each visible evidence box must be covered by an item box. For gloves, one
+    # bare hand is a violation even if the other hand is gloved.
+    every_part: bool = False
+    cover_ioa: float = 0.3  # share of an evidence box inside an item box that counts as covered
 
 
 @dataclass(frozen=True)
@@ -59,7 +63,9 @@ def load_config(path: str | Path | None = None) -> Config:
     path = Path(path) if path else DEFAULT_CONFIG
     raw = yaml.safe_load(path.read_text(encoding="utf-8"))
     gear = [
-        GearRule(item=name, evidence=(spec or {}).get("evidence"))
+        GearRule(item=name, evidence=(spec or {}).get("evidence"),
+                 every_part=bool((spec or {}).get("every_part", False)),
+                 cover_ioa=float((spec or {}).get("cover_ioa", 0.3)))
         for name, spec in raw["required_gear"].items()
     ]
     classes = raw["classes"]

@@ -1,0 +1,425 @@
+{
+  "generated_at": "2026-12-16T18:58:26+00:00",
+  "min_tiou": 0.3,
+  "window_s": 2.0,
+  "rules": {
+    "open_after_s": 0.5,
+    "close_after_s": 1.0,
+    "lost_track_s": 2.0,
+    "end_policy": "resolved"
+  },
+  "tracking": {
+    "stitch": {
+      "enabled": true,
+      "max_gap_s": 2.0,
+      "min_iou": 0.3,
+      "max_center_dist": 0.5
+    }
+  },
+  "id_merges": 7,
+  "n_clips": 6,
+  "event_level": {
+    "mask": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.888888888888889
+    },
+    "gloves": {
+      "tp": 0,
+      "fp": 5,
+      "fn": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": null
+    },
+    "coverall": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": null
+    },
+    "all": {
+      "tp": 4,
+      "fp": 9,
+      "fn": 2,
+      "precision": 0.3076923076923077,
+      "recall": 0.6666666666666666,
+      "f1": 0.42105263157894735
+    }
+  },
+  "window_level": {
+    "mask": {
+      "tp": 39,
+      "fp": 6,
+      "fn": 0,
+      "precision": 0.8666666666666667,
+      "recall": 1.0,
+      "f1": 0.9285714285714286,
+      "tn": 25,
+      "accuracy": 0.9142857142857143
+    },
+    "gloves": {
+      "tp": 9,
+      "fp": 2,
+      "fn": 15,
+      "precision": 0.8181818181818182,
+      "recall": 0.375,
+      "f1": 0.5142857142857142,
+      "tn": 44,
+      "accuracy": 0.7571428571428571
+    },
+    "coverall": {
+      "tp": 0,
+      "fp": 13,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": null,
+      "tn": 57,
+      "accuracy": 0.8142857142857143
+    },
+    "all": {
+      "tp": 48,
+      "fp": 21,
+      "fn": 15,
+      "precision": 0.6956521739130435,
+      "recall": 0.7619047619047619,
+      "f1": 0.7272727272727272,
+      "tn": 126,
+      "accuracy": 0.8285714285714286
+    }
+  },
+  "clips": [
+    {
+      "clip": "pexels_32386525",
+      "duration_s": 6.7,
+      "gt_events": 0,
+      "pred_events": 1,
+      "event_counts": {
+        "mask": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "gloves": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "coverall": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null
+        },
+        "all": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "false_positives": [
+        {
+          "item": "coverall",
+          "start_s": 1.92,
+          "end_s": 2.61
+        }
+      ],
+      "missed": [],
+      "matched_tiou": []
+    },
+    {
+      "clip": "pexels_6631330",
+      "duration_s": 16.9,
+      "gt_events": 1,
+      "pred_events": 2,
+      "event_counts": {
+        "mask": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "gloves": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "coverall": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null
+        },
+        "all": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        }
+      },
+      "false_positives": [
+        {
+          "item": "coverall",
+          "start_s": 4.56,
+          "end_s": 16.88
+        }
+      ],
+      "missed": [],
+      "matched_tiou": [
+        0.995
+      ]
+    },
+    {
+      "clip": "pexels_7231269",
+      "duration_s": 33.2,
+      "gt_events": 0,
+      "pred_events": 2,
+      "event_counts": {
+        "mask": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null
+        },
+        "gloves": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null
+        },
+        "coverall": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "all": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "false_positives": [
+        {
+          "item": "gloves",
+          "start_s": 7.12,
+          "end_s": 8.36
+        },
+        {
+          "item": "mask",
+          "start_s": 25.84,
+          "end_s": 33.2
+        }
+      ],
+      "missed": [],
+      "matched_tiou": []
+    },
+    {
+      "clip": "pexels_8534432",
+      "duration_s": 7.9,
+      "gt_events": 0,
+      "pred_events": 1,
+      "event_counts": {
+        "mask": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "gloves": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "coverall": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null
+        },
+        "all": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "false_positives": [
+        {
+          "item": "coverall",
+          "start_s": 0.0,
+          "end_s": 7.866666666666666
+        }
+      ],
+      "missed": [],
+      "matched_tiou": []
+    },
+    {
+      "clip": "pexels_8538942",
+      "duration_s": 47.4,
+      "gt_events": 4,
+      "pred_events": 6,
+      "event_counts": {
+        "mask": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "gloves": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": null
+        },
+        "coverall": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "all": {
+          "tp": 2,
+          "fp": 4,
+          "fn": 2,
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1": 0.4
+        }
+      },
+      "false_positives": [
+        {
+          "item": "gloves",
+          "start_s": 0.48,
+          "end_s": 7.92
+        },
+        {
+          "item": "gloves",
+          "start_s": 0.52,
+          "end_s": 8.72
+        },
+        {
+          "item": "gloves",
+          "start_s": 9.88,
+          "end_s": 12.16
+        },
+        {
+          "item": "gloves",
+          "start_s": 36.68,
+          "end_s": 38.24
+        }
+      ],
+      "missed": [
+        {
+          "item": "gloves",
+          "start_s": 0.0,
+          "end_s": 47.4
+        },
+        {
+          "item": "gloves",
+          "start_s": 0.0,
+          "end_s": 36.0
+        }
+      ],
+      "matched_tiou": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "clip": "pexels_9894921",
+      "duration_s": 23.0,
+      "gt_events": 1,
+      "pred_events": 1,
+      "event_counts": {
+        "mask": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "gloves": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "coverall": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "all": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "false_positives": [],
+      "missed": [],
+      "matched_tiou": [
+        0.934
+      ]
+    }
+  ]
+}
