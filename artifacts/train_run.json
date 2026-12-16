@@ -1,10 +1,14 @@
 {
   "base_model": "yolov8s.pt",
   "epochs": 60,
-  "imgsz": 640,
+  "epochs_completed": 43,
+  "imgsz": 960,
   "batch": 16,
   "seed": 0,
-  "data": "/content/VIGIL/data/vigil.yaml",
-  "run_dir": "/content/VIGIL/runs/vigil/yolov8s_ppe",
-  "best_weights": "/content/VIGIL/runs/vigil/yolov8s_ppe/weights/best.pt"
+  "data": "SH17 (configs/mappings/sh17_hf.yaml) + CPPE-5 with v1 pseudo-labels (configs/mappings/cppe5_pseudo.yaml)",
+  "run_dir": "runs/vigil/yolov8s_ppe_v2",
+  "best_weights": "runs/vigil/yolov8s_ppe_v2/weights/best_e43.pt",
+  "stopped_early_reason": "Colab free-tier GPU limit; one disconnect resumed from last.pt saved on Google Drive",
+  "val_map50_at_last_epoch": 0.779,
+  "note": "val split includes CPPE-5 images, so val mAP is not comparable with v1; compare on the SH17 test split"
 }

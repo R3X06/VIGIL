@@ -58,16 +58,26 @@ For the report and the VLM baseline, sign in to the Claude API with `ant auth lo
 
 ## Workflow
 
-**1. Data and training** (Colab GPU: `notebooks/train_colab.ipynb`)
+**1. Data and training** (Colab GPU: `notebooks/train_colab_v2.ipynb`; v1 was `notebooks/train_colab.ipynb`)
+
+The current detector (v2) is YOLOv8s trained at 960 px on SH17 plus CPPE-5. CPPE-5 adds medical
+suits, gowns and nitrile gloves, which SH17 has few of. It labels only the gear, so person / face /
+hands were added to it with the v1 model (`scripts/pseudo_label.py`), dropping any "hands" box that
+sits on a labelled glove.
 
 ```powershell
-python scripts/prepare_dataset.py --list-classes --src datasets/raw/sh17
-python scripts/prepare_dataset.py --src datasets/raw/sh17 --images ... --labels ... --names ... --mapping configs/mappings/sh17.yaml
-python scripts/train.py --model yolov8s.pt --epochs 60 --device 0
+python scripts/coco_to_yolo.py --src datasets/raw/sh17_hf/SH17-dataset-1 --out datasets/raw/sh17_yolo
+python scripts/cppe5_to_yolo.py
+python scripts/pseudo_label.py --src datasets/raw/cppe5_yolo --out datasets/raw/cppe5_pseudo --weights runs/vigil/yolov8s_ppe/weights/best.pt
+python scripts/prepare_dataset.py --out datasets/vigil_v2 --src datasets/raw/sh17_yolo --mapping configs/mappings/sh17_hf.yaml --src datasets/raw/cppe5_pseudo --mapping configs/mappings/cppe5_pseudo.yaml
+python scripts/train.py --model yolov8s.pt --epochs 60 --imgsz 960 --device 0 --name yolov8s_ppe_v2
 python scripts/eval_detector.py
+python scripts/eval_detector.py --data data/vigil_test_cppe5_pseudo.yaml --out detector_metrics_cppe5.json
 ```
 
-The test split is carved out by a hash of each file name, so it is the same on every run.
+The test split is the SH17 one, carved out by a hash of each file name, so it is identical for v1
+and v2. CPPE-5's own test images are scored separately. v2 training stopped at epoch 43 of 60 when
+the Colab free GPU quota ran out; v1's results are kept in `artifacts/v1_detector/`.
 
 **2. Run on video**
 
@@ -133,7 +143,7 @@ vigil/        the package (rules, association, detector adapter, pipeline, repor
 scripts/      prepare_dataset, train, eval_detector, run_video, eval_events, benchmark_fps, vlm_compare, make_metrics
 app/          Streamlit demo
 labels/       hand-label format and guide; your labels go in labels/clips/
-notebooks/    Colab training notebook
+notebooks/    Colab training notebooks (v1, v2)
 artifacts/    JSON results that back METRICS.md
 tests/
 ```

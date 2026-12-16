@@ -16,10 +16,12 @@ required_gear:
   coverall: {evidence: null}
 
 detector:
-  weights: runs/vigil/yolov8s_ppe/weights/best.pt
+  # v2: SH17 + CPPE-5 at 960 px, training stopped at epoch 43 of 60 (Colab GPU limit).
+  # v1 was runs/vigil/yolov8s_ppe/weights/best.pt at imgsz 640; its results are in artifacts/v1_detector/.
+  weights: runs/vigil/yolov8s_ppe_v2/weights/best_e43.pt
   conf: 0.35          # box confidence floor
   iou: 0.5            # NMS IoU
-  imgsz: 640
+  imgsz: 960          # must match the size the weights were trained at
   tracker: bytetrack.yaml
 
 association:
