@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-16T20:04:12+00:00",
+  "video": "pexels_8460397.mp4",
+  "weights": "runs/vigil/yolov8s_ppe_v2/weights/best_e43.pt",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "torch": "2.15.0+cpu",
+  "results": [
+    {
+      "device": "cpu",
+      "frames": 300,
+      "imgsz": 960,
+      "detector_fps": 4.22,
+      "pipeline_fps": 4.21,
+      "rules_ms_per_frame": 0.053
+    }
+  ]
+}

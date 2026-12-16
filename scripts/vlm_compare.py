@@ -89,6 +89,7 @@ def main() -> None:
         },
         "vlm": {
             "model": cfg.llm.get("model"),
+            "backend": cfg.llm.get("backend", "api"),
             "frames_per_window": cfg.vlm_baseline.get("frames_per_window"),
             "scores": window_counts(vlm_w, gt_w, items),
             "processing_s": round(vlm_time, 2),

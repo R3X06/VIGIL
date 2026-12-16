@@ -146,9 +146,41 @@ Tried after the held-out run showed half-gloved people being scored as gloved. S
 
 ## 3. Speed
 
-_Not run yet. Produce it with:_ `python scripts/benchmark_fps.py clips/clip01.mp4 --devices cpu 0`
+Clip `pexels_8460397.mp4`, torch 2.15.0+cpu.
+
+| device | frames | detector FPS | pipeline FPS | rules ms/frame |
+|---|---:|---:|---:|---:|
+| cpu (Intel64 Family 6 Model 186 Stepping 3, GenuineIntel) | 300 | 4.2 | 4.2 | 0.053 |
 
 ## 4. Fine-tuned YOLO vs zero-shot VLM
 
-_Not run yet. Produce it with:_ `python scripts/vlm_compare.py --clips clips/`
+105 windows of 2.0 s over 202.9 s of video. Each system answers "was anyone missing item X in this window?".
+
+| system | accuracy | precision | recall | F1 | seconds of video per second | estimated API cost (USD) |
+|---|---:|---:|---:|---:|---:|---:|
+| YOLO + rules (`best_e43.pt`) | 0.870 | 0.748 | 0.974 | 0.846 | 0.08 | 0.0000 |
+| VLM zero-shot (`claude-opus-5-5`, 1 frame/window) | 0.917 | 1.000 | 0.776 | 0.874 | 0.39 | 2.5119 |
+
+At API prices (4.0 / 20.0 USD per million input / output tokens) the VLM would cost about $44.57 per hour of video; YOLO runs locally at no per-call cost. These are estimates: this run used a Claude account through `claude -p`, so nothing was charged.
+
+Per item (F1):
+
+| item | YOLO | VLM |
+|---|---:|---:|
+| mask | 0.949 | 0.928 |
+| gloves | 0.769 | 0.679 |
+| coverall | 0.837 | 0.952 |
+
+Per item, window level:
+
+| item | system | TP | FP | FN | precision | recall |
+|---|---|---:|---:|---:|---:|---:|
+| mask | YOLO | 37 | 4 | 0 | 0.902 | 1.000 |
+| mask | VLM | 32 | 0 | 5 | 1.000 | 0.865 |
+| gloves | YOLO | 35 | 21 | 0 | 0.625 | 1.000 |
+| gloves | VLM | 18 | 0 | 17 | 1.000 | 0.514 |
+| coverall | YOLO | 41 | 13 | 3 | 0.759 | 0.932 |
+| coverall | VLM | 40 | 0 | 4 | 1.000 | 0.909 |
+
+These are the 9 tuning clips: Vigil's rules were adjusted on them and the VLM's were not, which favours Vigil. The VLM ran through `claude -p` on a Claude account, so its time includes starting the command line for every request, and its cost column is the API price of the same tokens. YOLO: processing_s is from events.json wall time (includes video annotation). It ran on CPU at 960 px; see section 3 for detector-only speed.
 

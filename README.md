@@ -17,8 +17,36 @@ video ─► YOLOv8 (fine-tuned) ─► ByteTrack ─► gear-to-person associat
 | Detect | `vigil/detector.py`, `scripts/train.py` | YOLOv8 fine-tuned on 6 classes: `person, face, hands, mask, gloves, coverall` |
 | Track | `vigil/detector.py` | `model.track(..., tracker="bytetrack.yaml", persist=True)`, so each person keeps one ID |
 | Associate | `vigil/association.py` | Gear and body-part boxes go to the person box that covers most of them (intersection over gear area) |
-| Decide | `vigil/rules.py` | Deterministic: a violation opens after N consecutive *missing* frames and closes after M *present* frames |
+| Decide | `vigil/rules.py` | Deterministic: a violation opens after 0.5 s of *missing* and closes after 1 s of *present* (seconds, not frames) |
 | Explain | `vigil/report.py` | Claude gets the computed summary and event log and writes the report. Event IDs it cites are checked against the log |
+
+## Results
+
+All numbers come from [METRICS.md](METRICS.md), which is generated from the JSON files in
+`artifacts/`. Event F1 counts whole violation events (a predicted event must overlap a labelled
+one at temporal IoU ≥ 0.3); window F1 asks "was anyone missing item X in this 2-second window?".
+
+| Test | Clips | Event F1 | Window F1 | Notes |
+|---|---:|---:|---:|---|
+| Tuning clips (rules adjusted on these) | 9 | 0.595 | 0.846 | recall 0.92, most errors are false alarms |
+| **Held-out clips (run once, blind)** | 6 | **0.421** | **0.727** | masks 4/4; gloves 0/2; 3 coverall false alarms on close-ups |
+
+Detector (YOLOv8s, 960 px, SH17 + CPPE-5): mAP@50 0.688 on the SH17 test split, 0.943 on CPPE-5's.
+Speed: 4.2 frames per second on a laptop CPU at 960 px; the rules engine takes 0.05 ms per frame.
+GPU speed has not been measured.
+
+**Against a general model.** Claude (`claude-opus-5-5`), with no training, judged one frame per
+2-second window of the same 9 clips: window F1 0.874 against Vigil's 0.846, with no false alarms
+but half the gloved-hands windows missed, because it declines to judge hands it can't see clearly.
+At API prices that is about $45 per hour of video, against nothing for Vigil, which runs locally.
+The two fail in opposite ways, which suggests the better system: Vigil watches every frame, and a
+VLM double-checks only the moments Vigil flags.
+
+**What limits it.** The held-out failures are the detector, not the rules: gloved hands detected
+as bare hands, and close-ups where too little of the body shows to see a coverall. A per-hand
+gloves rule ("one bare hand is a violation") was tried after the held-out test and made no net
+difference with this detector; it is in the config, off. The v2 detector's training stopped at
+epoch 43 of 60 when the free Colab GPU quota ran out.
 
 ## The rules, exactly
 
@@ -53,8 +81,11 @@ python -m venv .venv; .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-For the report and the VLM baseline, sign in to the Claude API with `ant auth login` or set
-`ANTHROPIC_API_KEY`.
+The report and the VLM baseline call Claude. By default (`llm.backend: claude_code` in
+`configs/vigil.yaml`) they run through the Claude Code command line, `claude -p`, signed in with a
+Claude account: install Claude Code, run `claude` once and `/login`. That uses the plan's usage
+limits, with no API bill. For the Anthropic API instead, set `backend: api` and sign in with
+`ant auth login` or set `ANTHROPIC_API_KEY`.
 
 ## Workflow
 

@@ -1,0 +1,2256 @@
+{
+  "generated_at": "2026-12-16T19:54:35+00:00",
+  "window_s": 2.0,
+  "items": [
+    "mask",
+    "gloves",
+    "coverall"
+  ],
+  "n_windows": 105,
+  "video_seconds": 202.9,
+  "yolo": {
+    "weights": "runs/vigil/yolov8s_ppe_v2/weights/best_e43.pt",
+    "scores": {
+      "mask": {
+        "tp": 37,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.9024390243902439,
+        "recall": 1.0,
+        "f1": 0.9487179487179488,
+        "tn": 64,
+        "accuracy": 0.9619047619047619
+      },
+      "gloves": {
+        "tp": 35,
+        "fp": 21,
+        "fn": 0,
+        "precision": 0.625,
+        "recall": 1.0,
+        "f1": 0.7692307692307693,
+        "tn": 49,
+        "accuracy": 0.8
+      },
+      "coverall": {
+        "tp": 41,
+        "fp": 13,
+        "fn": 3,
+        "precision": 0.7592592592592593,
+        "recall": 0.9318181818181818,
+        "f1": 0.836734693877551,
+        "tn": 48,
+        "accuracy": 0.8476190476190476
+      },
+      "all": {
+        "tp": 113,
+        "fp": 38,
+        "fn": 3,
+        "precision": 0.7483443708609272,
+        "recall": 0.9741379310344828,
+        "f1": 0.8464419475655431,
+        "tn": 161,
+        "accuracy": 0.8698412698412699
+      }
+    },
+    "processing_s": 2463.9,
+    "realtime_factor": 0.08,
+    "cost_usd": 0.0,
+    "note": "processing_s is from events.json wall time (includes video annotation)."
+  },
+  "vlm": {
+    "model": "claude-opus-5-5",
+    "frames_per_window": 1,
+    "scores": {
+      "mask": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.8648648648648649,
+        "f1": 0.927536231884058,
+        "tn": 68,
+        "accuracy": 0.9523809523809523
+      },
+      "gloves": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 17,
+        "precision": 1.0,
+        "recall": 0.5142857142857142,
+        "f1": 0.6792452830188679,
+        "tn": 70,
+        "accuracy": 0.8380952380952381
+      },
+      "coverall": {
+        "tp": 40,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1": 0.9523809523809523,
+        "tn": 61,
+        "accuracy": 0.9619047619047619
+      },
+      "all": {
+        "tp": 90,
+        "fp": 0,
+        "fn": 26,
+        "precision": 1.0,
+        "recall": 0.7758620689655172,
+        "f1": 0.8737864077669902,
+        "tn": 199,
+        "accuracy": 0.9174603174603174
+      }
+    },
+    "processing_s": 518.37,
+    "realtime_factor": 0.39,
+    "cost_usd": 2.5119,
+    "cost_per_video_hour_usd": 44.57,
+    "prices_per_mtok": [
+      4.0,
+      20.0
+    ],
+    "backend": "claude_code"
+  },
+  "per_clip": [
+    {
+      "clip": "pexels_31522468",
+      "vlm": {
+        "video": "pexels_31522468.mp4",
+        "duration_s": 23.56,
+        "window_s": 2.0,
+        "model": "claude-opus-5-5",
+        "windows": [
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          }
+        ],
+        "calls": [
+          {
+            "window": 0,
+            "latency_s": 5.087,
+            "input_tokens": 4757,
+            "output_tokens": 208,
+            "cost_usd": 0.023188,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker in a cleanroom is bending over. They wear a full white coverall with a hood and blue gloves on both hands. Their face appears covered by a mask and goggles, though it's partly hidden because of the angle."
+            }
+          },
+          {
+            "window": 1,
+            "latency_s": 4.738,
+            "input_tokens": 4757,
+            "output_tokens": 227,
+            "cost_usd": 0.023568,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "I can see one person clearly, wearing a full white coverall with a hood, a yellow face mask, goggles and blue gloves on both hands. The figure in the mirror on the right is likely their reflection, so I didn't count it as a second person. No missing protective equipment is visible."
+            }
+          },
+          {
+            "window": 2,
+            "latency_s": 4.777,
+            "input_tokens": 4757,
+            "output_tokens": 203,
+            "cost_usd": 0.023088,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker is visible in a cleanroom. They are wearing a yellow respirator mask, blue gloves on both hands, a full white hooded coverall and a face shield. No PPE violations are visible."
+            }
+          },
+          {
+            "window": 3,
+            "latency_s": 5.299,
+            "input_tokens": 4754,
+            "output_tokens": 197,
+            "cost_usd": 0.022956,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "I can see one person in a cleanroom. They are wearing a yellow respirator mask, blue gloves on both hands, and a full white coverall with a hood, so all required equipment is present."
+            }
+          },
+          {
+            "window": 4,
+            "latency_s": 5.142,
+            "input_tokens": 4751,
+            "output_tokens": 192,
+            "cost_usd": 0.022844,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "There is one worker in a cleanroom. They are wearing a yellow mask, blue gloves on both hands, and a full white coverall with a hood. All required equipment is present."
+            }
+          },
+          {
+            "window": 5,
+            "latency_s": 4.591,
+            "input_tokens": 4745,
+            "output_tokens": 212,
+            "cost_usd": 0.02322,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker is clearly visible in a cleanroom. They have a yellow respirator mask, blue gloves and a full white coverall with a hood. A blurry figure seen through the window on the right is not clear enough to judge, so it was not counted."
+            }
+          },
+          {
+            "window": 6,
+            "latency_s": 4.383,
+            "input_tokens": 4754,
+            "output_tokens": 192,
+            "cost_usd": 0.022856,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker is visible in a cleanroom. They have on a yellow respirator mask, blue gloves on both hands and a full white coverall with a hood. No violations seen."
+            }
+          },
+          {
+            "window": 7,
+            "latency_s": 4.185,
+            "input_tokens": 4757,
+            "output_tokens": 193,
+            "cost_usd": 0.022888,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker in a white hooded coverall is wiping a stainless steel surface. A yellow face mask and blue gloves are visible. The other hand is not clearly visible."
+            }
+          },
+          {
+            "window": 8,
+            "latency_s": 5.486,
+            "input_tokens": 4757,
+            "output_tokens": 261,
+            "cost_usd": 0.024248,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker is seen from behind wearing a full white hooded coverall, so there is no coverall violation. The face is not visible, so the mask can't be judged. The hands are in front of the body and hidden, so gloves can't be judged either."
+            }
+          },
+          {
+            "window": 9,
+            "latency_s": 5.985,
+            "input_tokens": 4754,
+            "output_tokens": 332,
+            "cost_usd": 0.025656,
+            "raw": {
+              "people_visible": 2,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker is clearly visible on the right. They are wearing a full white coverall with a hood, a yellow face mask and blue gloves. A second worker is partly hidden behind the first. Their hooded coverall and a mask can be seen, but their hands are not visible, so they were not counted for gloves. No violations were found."
+            }
+          },
+          {
+            "window": 10,
+            "latency_s": 6.537,
+            "input_tokens": 4748,
+            "output_tokens": 323,
+            "cost_usd": 0.025452,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker on the right is carrying a box labeled 'STICKY ROLLER'. They are wearing a full white coverall with a hood, a yellow face mask and goggles. Their hands are partly hidden by the box, but what shows looks light-colored and gloved, with no bare skin visible. A blue mask hanging on the disinfectant stand is not being worn by anyone."
+            }
+          },
+          {
+            "window": 11,
+            "latency_s": 4.31,
+            "input_tokens": 4751,
+            "output_tokens": 181,
+            "cost_usd": 0.022624,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is visible in the cleanroom. They have a yellow mask on, blue gloves on both hands and a full white coverall with a hood."
+            }
+          }
+        ],
+        "total_latency_s": 60.52,
+        "seconds_of_video_per_second": 0.389,
+        "total_cost_usd": 0.2826
+      }
+    },
+    {
+      "clip": "pexels_31522469",
+      "vlm": {
+        "video": "pexels_31522469.mp4",
+        "duration_s": 22.4,
+        "window_s": 2.0,
+        "model": "claude-opus-5-5",
+        "windows": [
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          }
+        ],
+        "calls": [
+          {
+            "window": 0,
+            "latency_s": 5.222,
+            "input_tokens": 4751,
+            "output_tokens": 249,
+            "cost_usd": 0.023984,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is visible in the cleanroom. They are wearing a white hooded coverall and a face mask, and both hands have blue gloves on. They appear to be pulling on or adjusting the gloves."
+            }
+          },
+          {
+            "window": 1,
+            "latency_s": 4.736,
+            "input_tokens": 4757,
+            "output_tokens": 180,
+            "cost_usd": 0.022628,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "I can see one worker at the disinfectant station. They are wearing a face mask, blue gloves and a white coverall with a hood."
+            }
+          },
+          {
+            "window": 2,
+            "latency_s": 4.766,
+            "input_tokens": 4751,
+            "output_tokens": 193,
+            "cost_usd": 0.022864,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person in a cleanroom gowning area is wearing a yellow face mask, goggles, a hood, a full white coverall and blue gloves. No PPE violations are visible."
+            }
+          },
+          {
+            "window": 3,
+            "latency_s": 5.068,
+            "input_tokens": 4751,
+            "output_tokens": 255,
+            "cost_usd": 0.024104,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is visible, facing away from the camera. They are wearing a full white coverall with a hood and blue gloves on both hands. Their face can't be seen, so I couldn't check for a mask and didn't count them as a mask violation."
+            }
+          },
+          {
+            "window": 4,
+            "latency_s": 4.958,
+            "input_tokens": 4757,
+            "output_tokens": 247,
+            "cost_usd": 0.023968,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker is visible from behind. They are wearing a full white coverall with a hood and blue gloves on both hands. Their face can't be seen, so mask use couldn't be checked and doesn't count as a violation."
+            }
+          },
+          {
+            "window": 5,
+            "latency_s": 6.038,
+            "input_tokens": 4751,
+            "output_tokens": 266,
+            "cost_usd": 0.024324,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person, seen from behind, is adjusting their hood. They are wearing a full white coverall and blue gloves. Their face is turned away and the reflection is unclear, so the mask can't be judged and isn't counted as a violation."
+            }
+          },
+          {
+            "window": 6,
+            "latency_s": 5.206,
+            "input_tokens": 4754,
+            "output_tokens": 275,
+            "cost_usd": 0.024516,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker is visible with their back to the camera, wearing a full white coverall with a hood. Their face can't be seen, so mask use can't be judged. A blue glove is visible on the hand near the pass-through window, so they appear to be wearing gloves."
+            }
+          },
+          {
+            "window": 7,
+            "latency_s": 5.454,
+            "input_tokens": 4757,
+            "output_tokens": 272,
+            "cost_usd": 0.024468,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is visible in a cleanroom. They are wearing a full white hooded coverall and blue gloves on both hands. They are facing away from the camera, so I can't see their face to check for a mask, and that item isn't counted."
+            }
+          },
+          {
+            "window": 8,
+            "latency_s": 4.607,
+            "input_tokens": 4757,
+            "output_tokens": 195,
+            "cost_usd": 0.022928,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker can be seen in a cleanroom. They are wearing a full white coverall with a hood, a yellow face mask and blue gloves on both hands. No PPE violations."
+            }
+          },
+          {
+            "window": 9,
+            "latency_s": 4.643,
+            "input_tokens": 4751,
+            "output_tokens": 191,
+            "cost_usd": 0.022824,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker in a cleanroom has on a yellow respirator mask, blue gloves on both hands, and a full white coverall with a hood. I saw no PPE violations."
+            }
+          },
+          {
+            "window": 10,
+            "latency_s": 5.055,
+            "input_tokens": 4757,
+            "output_tokens": 250,
+            "cost_usd": 0.024028,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker is visible in a cleanroom. They wear a yellow face mask, a white full-body coverall with a hood, and a blue glove on the visible hand. The other hand is out of view, but nothing suggests it is bare."
+            }
+          },
+          {
+            "window": 11,
+            "latency_s": 3.999,
+            "input_tokens": 4754,
+            "output_tokens": 184,
+            "cost_usd": 0.022696,
+            "raw": {
+              "people_visible": 0,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "No people are visible in this frame. It shows an empty cleanroom entry area with a disinfectant dispenser, wall posters and a glass door."
+            }
+          }
+        ],
+        "total_latency_s": 59.752,
+        "seconds_of_video_per_second": 0.375,
+        "total_cost_usd": 0.2833
+      }
+    },
+    {
+      "clip": "pexels_6197562",
+      "vlm": {
+        "video": "pexels_6197562.mp4",
+        "duration_s": 28.76,
+        "window_s": 2.0,
+        "model": "claude-opus-5-5",
+        "windows": [
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          }
+        ],
+        "calls": [
+          {
+            "window": 0,
+            "latency_s": 4.54,
+            "input_tokens": 4754,
+            "output_tokens": 187,
+            "cost_usd": 0.022756,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker is clearly visible. They are wearing a respirator mask, orange gloves on both hands and a hooded white coverall. All required equipment is present."
+            }
+          },
+          {
+            "window": 1,
+            "latency_s": 4.046,
+            "input_tokens": 4751,
+            "output_tokens": 175,
+            "cost_usd": 0.022504,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker is wearing a white hooded coverall, a respirator mask and orange gloves. All required equipment is visible."
+            }
+          },
+          {
+            "window": 2,
+            "latency_s": 3.93,
+            "input_tokens": 4754,
+            "output_tokens": 198,
+            "cost_usd": 0.022976,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person, partly cut off at the left edge. They are wearing a hooded white coverall and a respirator mask. Their hands can't be seen clearly, so I couldn't judge gloves."
+            }
+          },
+          {
+            "window": 3,
+            "latency_s": 4.269,
+            "input_tokens": 4751,
+            "output_tokens": 181,
+            "cost_usd": 0.022624,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker is visible wearing a respirator mask, orange gloves on both hands, and a hooded white coverall. All required PPE is present."
+            }
+          },
+          {
+            "window": 4,
+            "latency_s": 4.305,
+            "input_tokens": 4754,
+            "output_tokens": 200,
+            "cost_usd": 0.023016,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker is wearing a hooded white coverall, a respirator mask and orange gloves. At least one gloved hand is visible (the other may also be at the left edge), so none of the required items is missing."
+            }
+          },
+          {
+            "window": 5,
+            "latency_s": 6.167,
+            "input_tokens": 4748,
+            "output_tokens": 270,
+            "cost_usd": 0.024392,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "I can see one person, partly cut off at the right edge of the frame. They are wearing a hooded coverall and a face mask. Their hands are out of frame or too unclear to judge, so I couldn't check gloves and didn't count them for that item."
+            }
+          },
+          {
+            "window": 6,
+            "latency_s": 4.487,
+            "input_tokens": 4751,
+            "output_tokens": 183,
+            "cost_usd": 0.022664,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker is visible. They are wearing a white hooded coverall, a respirator mask and orange gloves on both hands, so no violations are seen."
+            }
+          },
+          {
+            "window": 7,
+            "latency_s": 4.427,
+            "input_tokens": 4754,
+            "output_tokens": 177,
+            "cost_usd": 0.022556,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is visible, wearing a hooded white coverall, a respirator mask and orange gloves on both hands. No violations."
+            }
+          },
+          {
+            "window": 8,
+            "latency_s": 4.176,
+            "input_tokens": 4748,
+            "output_tokens": 176,
+            "cost_usd": 0.022512,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person can be seen clearly. They have on a white respirator mask, orange gloves on both hands and a white hooded coverall."
+            }
+          },
+          {
+            "window": 9,
+            "latency_s": 4.333,
+            "input_tokens": 4754,
+            "output_tokens": 185,
+            "cost_usd": 0.022716,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is clearly visible. They are wearing a respirator mask, orange gloves on both hands and a white hooded coverall, so no PPE violations."
+            }
+          },
+          {
+            "window": 10,
+            "latency_s": 4.5,
+            "input_tokens": 4748,
+            "output_tokens": 177,
+            "cost_usd": 0.022532,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One worker is clearly visible. They have a respirator mask on, orange gloves on both hands, and a full white hooded coverall."
+            }
+          },
+          {
+            "window": 11,
+            "latency_s": 4.024,
+            "input_tokens": 4751,
+            "output_tokens": 196,
+            "cost_usd": 0.022924,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is visible from the torso down. They are wearing a white coverall and orange gloves. Their face is out of frame, so I couldn't judge the mask and didn't count it as a violation."
+            }
+          },
+          {
+            "window": 12,
+            "latency_s": 4.402,
+            "input_tokens": 4757,
+            "output_tokens": 198,
+            "cost_usd": 0.022988,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is visible from the torso down, using a vacuum. They are wearing orange gloves and a white disposable coverall. Their head and face are out of frame, so mask use can't be judged."
+            }
+          },
+          {
+            "window": 13,
+            "latency_s": 4.121,
+            "input_tokens": 4757,
+            "output_tokens": 197,
+            "cost_usd": 0.022968,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is visible from the torso down, using a vacuum. They are wearing orange gloves and a white protective coverall. Their face is out of frame, so I couldn't judge the mask."
+            }
+          },
+          {
+            "window": 14,
+            "latency_s": 4.468,
+            "input_tokens": 4751,
+            "output_tokens": 212,
+            "cost_usd": 0.023244,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is partly visible from the chest down, using a vacuum. They are wearing orange gloves and a white coverall. Their face is out of frame, so I couldn't check for a mask. The setting looks like a living room, not a factory floor."
+            }
+          }
+        ],
+        "total_latency_s": 66.195,
+        "seconds_of_video_per_second": 0.434,
+        "total_cost_usd": 0.3434
+      }
+    },
+    {
+      "clip": "pexels_6980133",
+      "vlm": {
+        "video": "pexels_6980133.mp4",
+        "duration_s": 23.366666666666667,
+        "window_s": 2.0,
+        "model": "claude-opus-5-5",
+        "windows": [
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": false,
+            "gloves": true,
+            "coverall": true
+          },
+          {
+            "mask": false,
+            "gloves": true,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": true,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": true,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          }
+        ],
+        "calls": [
+          {
+            "window": 0,
+            "latency_s": 4.403,
+            "input_tokens": 4723,
+            "output_tokens": 201,
+            "cost_usd": 0.022912,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is visible and wearing a black cloth face mask. His hands are out of frame, so gloves can't be judged. He has on a short-sleeved T-shirt with bare arms, not a coverall."
+            }
+          },
+          {
+            "window": 1,
+            "latency_s": 4.851,
+            "input_tokens": 4726,
+            "output_tokens": 230,
+            "cost_usd": 0.023504,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is visible and wears a black face mask. His hands are out of frame, so gloves can't be judged. He has on a short-sleeved T-shirt with bare arms, not a coverall."
+            }
+          },
+          {
+            "window": 2,
+            "latency_s": 4.632,
+            "input_tokens": 4729,
+            "output_tokens": 213,
+            "cost_usd": 0.023176,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": true,
+              "coverall_violation": true,
+              "notes": "One person is clearly visible. They are wearing a black cloth face mask, adjusting it at the ears. Both hands are visible and bare, so there are no gloves. They are in a short-sleeved t-shirt, not a coverall."
+            }
+          },
+          {
+            "window": 3,
+            "latency_s": 3.952,
+            "input_tokens": 4723,
+            "output_tokens": 212,
+            "cost_usd": 0.023132,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": true,
+              "coverall_violation": true,
+              "notes": "One person is clearly visible. They are wearing a black fabric face mask and adjusting its ear loops. Both hands are visible and bare, so no gloves. They are wearing a short-sleeved T-shirt instead of a coverall."
+            }
+          },
+          {
+            "window": 4,
+            "latency_s": 4.327,
+            "input_tokens": 4726,
+            "output_tokens": 209,
+            "cost_usd": 0.023084,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": true,
+              "coverall_violation": true,
+              "notes": "One man is visible. His mask is pulled down below his chin, so it doesn't cover his nose or mouth. Both hands are visible and bare. He's wearing a short-sleeved T-shirt instead of a coverall."
+            }
+          },
+          {
+            "window": 5,
+            "latency_s": 4.174,
+            "input_tokens": 4726,
+            "output_tokens": 229,
+            "cost_usd": 0.023484,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": true,
+              "coverall_violation": true,
+              "notes": "One person is clearly visible. Their face is uncovered, and they seem to be holding a dark mask by its ear loops at the bottom of the frame instead of wearing it. Both hands are visible and bare. They're wearing a short-sleeved dark t-shirt, not a coverall."
+            }
+          },
+          {
+            "window": 6,
+            "latency_s": 4.373,
+            "input_tokens": 4723,
+            "output_tokens": 207,
+            "cost_usd": 0.023032,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is clearly visible. He has no mask on (his face is uncovered) and is wearing a short-sleeved dark t-shirt instead of a coverall. His hands are out of frame, so gloves can't be judged."
+            }
+          },
+          {
+            "window": 7,
+            "latency_s": 4.773,
+            "input_tokens": 4729,
+            "output_tokens": 216,
+            "cost_usd": 0.023236,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is clearly visible. They have no mask and are wearing a short-sleeve dark t-shirt, not a coverall. Their hands are out of frame, so gloves can't be judged. The background is a lettered wall, not a factory floor."
+            }
+          },
+          {
+            "window": 8,
+            "latency_s": 4.312,
+            "input_tokens": 4723,
+            "output_tokens": 204,
+            "cost_usd": 0.022972,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is clearly visible. Their face shows no mask, and they wear a dark short-sleeve t-shirt instead of a coverall. Their hands are not visible in the frame, so gloves can't be judged."
+            }
+          },
+          {
+            "window": 9,
+            "latency_s": 4.262,
+            "input_tokens": 4723,
+            "output_tokens": 207,
+            "cost_usd": 0.023032,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is visible. Their face is uncovered, so they have no mask on. They're wearing a short-sleeved dark t-shirt instead of a coverall. Their hands are out of frame, so gloves can't be judged."
+            }
+          },
+          {
+            "window": 10,
+            "latency_s": 4.89,
+            "input_tokens": 4726,
+            "output_tokens": 221,
+            "cost_usd": 0.023324,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is clearly visible. He has no mask and is wearing a dark short-sleeved T-shirt, not a coverall. His hands are out of frame, so gloves can't be judged for him. The background is a wall with letter tiles, not a clear factory floor."
+            }
+          },
+          {
+            "window": 11,
+            "latency_s": 5.176,
+            "input_tokens": 4726,
+            "output_tokens": 238,
+            "cost_usd": 0.023664,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is clearly visible from the waist up. No mask: the face is fully uncovered. No coverall: he is wearing a short-sleeved dark t-shirt. Gloves weren't judged because his hands are out of frame. The background is a decorative letter-tile wall, so this may not be an actual factory floor."
+            }
+          }
+        ],
+        "total_latency_s": 54.125,
+        "seconds_of_video_per_second": 0.432,
+        "total_cost_usd": 0.2786
+      }
+    },
+    {
+      "clip": "pexels_7450273",
+      "vlm": {
+        "video": "pexels_7450273.mp4",
+        "duration_s": 17.08,
+        "window_s": 2.0,
+        "model": "claude-opus-5-5",
+        "windows": [
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": false,
+            "gloves": true,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": true,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          }
+        ],
+        "calls": [
+          {
+            "window": 0,
+            "latency_s": 4.303,
+            "input_tokens": 4754,
+            "output_tokens": 212,
+            "cost_usd": 0.023256,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is visible and is wearing a white face mask. His hands are out of frame, so gloves can't be judged. He has on a striped button-up shirt, not a coverall. The setting looks like an indoor room rather than a factory floor."
+            }
+          },
+          {
+            "window": 1,
+            "latency_s": 4.443,
+            "input_tokens": 4754,
+            "output_tokens": 223,
+            "cost_usd": 0.023476,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": true,
+              "coverall_violation": true,
+              "notes": "One person is visible and is wearing a surgical-style face mask. One hand is visible near his chin and it is bare, with no glove. He is wearing a striped casual shirt instead of a coverall. The setting looks like an indoor room with wall art, not a factory floor."
+            }
+          },
+          {
+            "window": 2,
+            "latency_s": 4.852,
+            "input_tokens": 4757,
+            "output_tokens": 234,
+            "cost_usd": 0.023708,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": true,
+              "coverall_violation": true,
+              "notes": "One person is clearly visible. The mask is pulled down below the nose and mouth onto the chin, so it is not being worn properly. One bare hand is visible, so no gloves. They are wearing a striped casual shirt, not a coverall. The setting looks like a home interior rather than a factory floor."
+            }
+          },
+          {
+            "window": 3,
+            "latency_s": 5.044,
+            "input_tokens": 4754,
+            "output_tokens": 233,
+            "cost_usd": 0.023676,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One man is clearly visible. His mask is pulled down under his chin, so his nose and mouth are uncovered. He's wearing a striped button-up shirt, not a coverall. His hands are out of frame, so gloves can't be judged. The setting looks like a room in a home, not a factory floor."
+            }
+          },
+          {
+            "window": 4,
+            "latency_s": 4.329,
+            "input_tokens": 4757,
+            "output_tokens": 230,
+            "cost_usd": 0.023628,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "There is one person in view. His mask is pulled down under his chin, so his nose and mouth are uncovered. He is wearing a striped button-up shirt and no coverall. His hands are out of frame, so gloves can't be judged. The setting looks like a home or office, not a factory floor."
+            }
+          },
+          {
+            "window": 5,
+            "latency_s": 4.588,
+            "input_tokens": 4751,
+            "output_tokens": 232,
+            "cost_usd": 0.023644,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is visible. The mask is pulled down under the chin, so it doesn't cover the nose or mouth. He's wearing a striped button-up shirt, not a coverall. His hands are out of frame, so gloves can't be judged. The setting looks like a room inside a home, not a factory floor."
+            }
+          },
+          {
+            "window": 6,
+            "latency_s": 4.888,
+            "input_tokens": 4751,
+            "output_tokens": 237,
+            "cost_usd": 0.023744,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person can be seen. His mask is pulled down under his chin, so his nose and mouth are uncovered. He has on a striped button-up shirt, not a coverall. His hands are out of frame, so I couldn't tell whether he has gloves on. The background looks like an indoor home or office rather than a factory floor."
+            }
+          },
+          {
+            "window": 7,
+            "latency_s": 4.528,
+            "input_tokens": 4751,
+            "output_tokens": 232,
+            "cost_usd": 0.023644,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One man can be seen clearly. His mask is pulled down under his chin, so his nose and mouth are uncovered. He is wearing a striped button-up shirt, not a coverall. His hands are out of frame, so gloves can't be judged. The setting looks like a home interior, not a factory floor."
+            }
+          },
+          {
+            "window": 8,
+            "latency_s": 4.649,
+            "input_tokens": 4757,
+            "output_tokens": 230,
+            "cost_usd": 0.023628,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is visible. His mask is pulled down under his chin, so it doesn't cover his nose or mouth. He's wearing a striped shirt, not a coverall. His hands are out of frame, so gloves can't be judged. The setting looks like an indoor room, not a factory floor."
+            }
+          }
+        ],
+        "total_latency_s": 41.624,
+        "seconds_of_video_per_second": 0.41,
+        "total_cost_usd": 0.2124
+      }
+    },
+    {
+      "clip": "pexels_8460397",
+      "vlm": {
+        "video": "pexels_8460397.mp4",
+        "duration_s": 15.640624999999998,
+        "window_s": 2.0,
+        "model": "claude-opus-5-5",
+        "windows": [
+          {
+            "mask": true,
+            "gloves": true,
+            "coverall": false
+          },
+          {
+            "mask": true,
+            "gloves": true,
+            "coverall": false
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": true,
+            "gloves": true,
+            "coverall": false
+          },
+          {
+            "mask": true,
+            "gloves": true,
+            "coverall": false
+          },
+          {
+            "mask": true,
+            "gloves": true,
+            "coverall": false
+          },
+          {
+            "mask": true,
+            "gloves": true,
+            "coverall": false
+          },
+          {
+            "mask": true,
+            "gloves": true,
+            "coverall": false
+          }
+        ],
+        "calls": [
+          {
+            "window": 0,
+            "latency_s": 4.787,
+            "input_tokens": 4748,
+            "output_tokens": 253,
+            "cost_usd": 0.024052,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": true,
+              "coverall_violation": false,
+              "notes": "One man is clearly visible putting on a white coverall. His face is uncovered, so he has no mask. Both hands are bare. He is wearing the coverall, though it is open at the front and his blue clothing shows underneath."
+            }
+          },
+          {
+            "window": 1,
+            "latency_s": 4.71,
+            "input_tokens": 4748,
+            "output_tokens": 248,
+            "cost_usd": 0.023952,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": true,
+              "coverall_violation": false,
+              "notes": "One man is visible from the side and is putting on a white coverall. He is wearing the coverall. His face is visible, and he has no mask on. The hand at his chest looks bare, with no gloves."
+            }
+          },
+          {
+            "window": 2,
+            "latency_s": 4.888,
+            "input_tokens": 4748,
+            "output_tokens": 280,
+            "cost_usd": 0.024592,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One man is putting on a white coverall. His face is visible in profile and he has no mask on. His hands are behind his head and can't be seen clearly, so gloves can't be judged. He is wearing the coverall, though it is not fully fastened yet."
+            }
+          },
+          {
+            "window": 3,
+            "latency_s": 3.91,
+            "input_tokens": 4757,
+            "output_tokens": 190,
+            "cost_usd": 0.022828,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": true,
+              "coverall_violation": false,
+              "notes": "One man is putting on a white coverall. His face is visible and he has no mask on. His hands are visible and bare, with no gloves. He is wearing the coverall."
+            }
+          },
+          {
+            "window": 4,
+            "latency_s": 4.43,
+            "input_tokens": 4751,
+            "output_tokens": 206,
+            "cost_usd": 0.023124,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": true,
+              "coverall_violation": false,
+              "notes": "One man is shown in profile wearing a white coverall, with the hood down. His face is clearly visible and he has no mask on. His hands are visible and bare, with no gloves. He appears to be zipping up the coverall."
+            }
+          },
+          {
+            "window": 5,
+            "latency_s": 4.811,
+            "input_tokens": 4754,
+            "output_tokens": 256,
+            "cost_usd": 0.024136,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": true,
+              "coverall_violation": false,
+              "notes": "One man is clearly visible in a white coverall. He is not wearing a mask (his face is visible in profile) or gloves (his bare hands are fastening the coverall)."
+            }
+          },
+          {
+            "window": 6,
+            "latency_s": 4.251,
+            "input_tokens": 4754,
+            "output_tokens": 181,
+            "cost_usd": 0.022636,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": true,
+              "coverall_violation": false,
+              "notes": "One man is wearing a white coverall. His face shows clearly and he has no mask on. His hands are visible and bare, with no gloves."
+            }
+          },
+          {
+            "window": 7,
+            "latency_s": 4.755,
+            "input_tokens": 4748,
+            "output_tokens": 192,
+            "cost_usd": 0.022832,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": true,
+              "coverall_violation": false,
+              "notes": "One man is putting on a white coverall. His face is visible and he has no mask. His hands are visible and bare, with no gloves. He is wearing the coverall, with the hood down."
+            }
+          }
+        ],
+        "total_latency_s": 36.542,
+        "seconds_of_video_per_second": 0.428,
+        "total_cost_usd": 0.1882
+      }
+    },
+    {
+      "clip": "pexels_8540030",
+      "vlm": {
+        "video": "pexels_8540030.mp4",
+        "duration_s": 19.84,
+        "window_s": 2.0,
+        "model": "claude-opus-5-5",
+        "windows": [
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          }
+        ],
+        "calls": [
+          {
+            "window": 0,
+            "latency_s": 5.516,
+            "input_tokens": 4717,
+            "output_tokens": 319,
+            "cost_usd": 0.025248,
+            "raw": {
+              "people_visible": 2,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "Two people are visible, and both wear FFP2/KN95-style masks and hair caps. Neither person's hands are in frame, so gloves can't be judged. The left person wears a blue protective gown. The right person's body is mostly out of frame; only white clothing shows at the shoulder, so a missing coverall can't be confirmed."
+            }
+          },
+          {
+            "window": 1,
+            "latency_s": 5.418,
+            "input_tokens": 4729,
+            "output_tokens": 309,
+            "cost_usd": 0.025096,
+            "raw": {
+              "people_visible": 2,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "Two people are visible, and both wear N95-style masks and hairnets. No hands are in frame, so gloves can't be judged. The person on the left wears a blue protective gown. The person on the right is cut off at the bottom of the frame, and their body clothing isn't clear enough to judge the coverall."
+            }
+          },
+          {
+            "window": 2,
+            "latency_s": 5.973,
+            "input_tokens": 4726,
+            "output_tokens": 348,
+            "cost_usd": 0.025864,
+            "raw": {
+              "people_visible": 2,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "Two people are visible. Both wear blue gloves and hairnets. The person on the right wears a white face mask, safety goggles and a white coverall. The person on the left wears tinted safety glasses and a light-blue protective gown, and a white mask is partly visible under the lowered head. The left person's mask can't be fully seen and the gown may not be a full coverall, but nothing clearly shows a violation."
+            }
+          },
+          {
+            "window": 3,
+            "latency_s": 6.477,
+            "input_tokens": 4723,
+            "output_tokens": 444,
+            "cost_usd": 0.027772,
+            "raw": {
+              "people_visible": 2,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "Two people are visible. The person on the right is wearing an FFP2/KN95-style mask, safety goggles, a hairnet, blue gloves and a white coverall. The person on the left is wearing blue gloves, tinted safety glasses, a hairnet and a light-blue protective gown. Their nose and mouth are hidden behind the other person's arm, so their mask can't be judged and they weren't counted for that item. The blue gown looks like a protective coverall or gown, so it isn't flagged as a violation."
+            }
+          },
+          {
+            "window": 4,
+            "latency_s": 4.857,
+            "input_tokens": 4723,
+            "output_tokens": 228,
+            "cost_usd": 0.023452,
+            "raw": {
+              "people_visible": 2,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "I can see two people clearly. Both wear masks, blue gloves, hairnets and safety glasses. The person on the left wears a blue protective gown, and the person on the right wears a white protective suit. Only the upper body of each person is in frame, so coverage below the chest can't be checked."
+            }
+          },
+          {
+            "window": 5,
+            "latency_s": 5.684,
+            "input_tokens": 4729,
+            "output_tokens": 295,
+            "cost_usd": 0.024816,
+            "raw": {
+              "people_visible": 2,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "Two people are visible. Both wear a white respirator mask, blue nitrile gloves, a hairnet and safety glasses. The person on the left wears a blue protective gown, which I counted as the coverall. The person on the right wears a white protective suit. The frame only shows them from the waist up."
+            }
+          },
+          {
+            "window": 6,
+            "latency_s": 5.692,
+            "input_tokens": 4729,
+            "output_tokens": 293,
+            "cost_usd": 0.024776,
+            "raw": {
+              "people_visible": 2,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "Two people are visible. The woman in the center has an FFP2/N95-style mask, blue nitrile gloves, a blue protective gown or coverall, a hairnet and safety glasses. The person on the right, seen partly from behind, has a white mask, blue gloves, a white protective garment, a hairnet and glasses. Both are wearing all three required items."
+            }
+          },
+          {
+            "window": 7,
+            "latency_s": 5.709,
+            "input_tokens": 4723,
+            "output_tokens": 350,
+            "cost_usd": 0.025892,
+            "raw": {
+              "people_visible": 2,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "Two people are visible. The person in the center wears a white respirator mask, blue gloves and a blue protective gown or coverall, plus a hair cover and safety glasses. The person in the right foreground wears a mask, hair cover and safety glasses. The blue glove at the bottom of the frame seems to be theirs. Their body is mostly out of frame, so I couldn't judge whether they wear a coverall. No clear violations."
+            }
+          },
+          {
+            "window": 8,
+            "latency_s": 5.572,
+            "input_tokens": 4726,
+            "output_tokens": 343,
+            "cost_usd": 0.025764,
+            "raw": {
+              "people_visible": 2,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "Two people are visible, and both wear N95-style masks, hair covers and eye protection. The person in the center wears a blue gown, and blue gloves show at the bottom edge of the frame. The hands of the person on the right are out of frame, so they were not counted for gloves. Only a small part of that person's body shows, in white clothing, which is not enough to judge whether they wear a coverall."
+            }
+          },
+          {
+            "window": 9,
+            "latency_s": 5.892,
+            "input_tokens": 4729,
+            "output_tokens": 362,
+            "cost_usd": 0.026156,
+            "raw": {
+              "people_visible": 2,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "Two people are visible, and both wear masks that look like FFP2/N95, plus hair caps and safety glasses. Neither person's hands are in the frame, so gloves can't be judged. The person on the left wears a blue protective gown over the torso. The person on the right shows only a little light-colored clothing at the bottom edge, so their body covering can't be fully judged. I saw no clear coverall violation."
+            }
+          }
+        ],
+        "total_latency_s": 56.79,
+        "seconds_of_video_per_second": 0.349,
+        "total_cost_usd": 0.2548
+      }
+    },
+    {
+      "clip": "pexels_8944982",
+      "vlm": {
+        "video": "pexels_8944982.mp4",
+        "duration_s": 15.56,
+        "window_s": 2.0,
+        "model": "claude-opus-5-5",
+        "windows": [
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": false
+          }
+        ],
+        "calls": [
+          {
+            "window": 0,
+            "latency_s": 3.964,
+            "input_tokens": 4754,
+            "output_tokens": 204,
+            "cost_usd": 0.023096,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is visible. They are wearing a surgical mask, a face shield, a white glove on the visible right hand and a white coverall. Their other hand is out of frame, so only the right hand was checked for gloves."
+            }
+          },
+          {
+            "window": 1,
+            "latency_s": 4.875,
+            "input_tokens": 4754,
+            "output_tokens": 185,
+            "cost_usd": 0.022716,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is clearly visible. They are wearing a surgical mask, a face shield, white gloves on both hands and a white coverall. No violations seen."
+            }
+          },
+          {
+            "window": 2,
+            "latency_s": 4.567,
+            "input_tokens": 4754,
+            "output_tokens": 214,
+            "cost_usd": 0.023296,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is clearly visible. They are wearing a surgical mask, a face shield, a hair cover, a white glove on the visible hand and a white coverall. The other hand is out of frame, but the visible hand is gloved. No violations seen."
+            }
+          },
+          {
+            "window": 3,
+            "latency_s": 4.232,
+            "input_tokens": 4757,
+            "output_tokens": 205,
+            "cost_usd": 0.023128,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is visible. They are wearing a surgical mask, a face shield, a white glove on the visible hand and a white coverall. Only one hand can be seen, and the glove on it is in place. I found no violations."
+            }
+          },
+          {
+            "window": 4,
+            "latency_s": 4.155,
+            "input_tokens": 4754,
+            "output_tokens": 191,
+            "cost_usd": 0.022836,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is visible, wearing a surgical mask, a face shield, a white glove on the visible hand and a white coverall. Only one hand can be seen. No violations found."
+            }
+          },
+          {
+            "window": 5,
+            "latency_s": 4.694,
+            "input_tokens": 4757,
+            "output_tokens": 210,
+            "cost_usd": 0.023228,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is visible. They are wearing a surgical mask, a face shield, a hair cover, a white glove on the visible hand and a white coverall. Their other hand is mostly out of view, but the hand we can see is gloved."
+            }
+          },
+          {
+            "window": 6,
+            "latency_s": 4.312,
+            "input_tokens": 4757,
+            "output_tokens": 200,
+            "cost_usd": 0.023028,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is visible. They are wearing a surgical mask, a face shield and a hair cover. Their visible hand has a white glove on, and they are wearing a white coverall. No violations are seen."
+            }
+          },
+          {
+            "window": 7,
+            "latency_s": 5.042,
+            "input_tokens": 4751,
+            "output_tokens": 271,
+            "cost_usd": 0.024424,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": false,
+              "notes": "One person is visible. They are wearing a surgical mask, a face shield and a white coverall. The hand holding the ampoule at the bottom of the frame looks like it's in a white glove, but it's only partly visible and the lighting is poor."
+            }
+          }
+        ],
+        "total_latency_s": 35.841,
+        "seconds_of_video_per_second": 0.434,
+        "total_cost_usd": 0.1858
+      }
+    },
+    {
+      "clip": "pexels_9898437",
+      "vlm": {
+        "video": "pexels_9898437.mp4",
+        "duration_s": 36.6,
+        "window_s": 2.0,
+        "model": "claude-opus-5-5",
+        "windows": [
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": false,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": false,
+            "gloves": true,
+            "coverall": true
+          },
+          {
+            "mask": false,
+            "gloves": true,
+            "coverall": true
+          },
+          {
+            "mask": false,
+            "gloves": true,
+            "coverall": true
+          },
+          {
+            "mask": false,
+            "gloves": true,
+            "coverall": true
+          },
+          {
+            "mask": false,
+            "gloves": true,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          },
+          {
+            "mask": true,
+            "gloves": false,
+            "coverall": true
+          }
+        ],
+        "calls": [
+          {
+            "window": 0,
+            "latency_s": 6.031,
+            "input_tokens": 4726,
+            "output_tokens": 297,
+            "cost_usd": 0.024844,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is sitting on the floor. They wear a respirator mask and clear disposable gloves on the hands I can see. They are not wearing a coverall: they have on a green jacket, grey sweatpants and sneakers. The scene looks like a home kitchen or hallway, not a factory floor."
+            }
+          },
+          {
+            "window": 1,
+            "latency_s": 5.6,
+            "input_tokens": 4729,
+            "output_tokens": 277,
+            "cost_usd": 0.024456,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is sitting on the floor. They wear a respirator mask, and the hand I can see has a clear disposable glove on it. They have on a dark jacket and grey sweatpants, not a coverall. The setting looks like a home, not a factory floor."
+            }
+          },
+          {
+            "window": 2,
+            "latency_s": 5.339,
+            "input_tokens": 4726,
+            "output_tokens": 271,
+            "cost_usd": 0.024324,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is visible, sitting. They have a respirator mask on and clear disposable gloves on both hands. They are wearing an ordinary green jacket over a white hoodie with jeans, not a coverall. The setting looks like a home hallway, not a factory floor."
+            }
+          },
+          {
+            "window": 3,
+            "latency_s": 5.903,
+            "input_tokens": 4726,
+            "output_tokens": 344,
+            "cost_usd": 0.025784,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is visible and is wearing a respirator mask. Instead of a coverall, he has on a green jacket over a white hoodie, so coverall is marked as a violation. His hands are mostly cut off at the right edge of the frame, so gloves can't be judged and are not counted as a violation. The setting looks like a home or office, not a factory floor."
+            }
+          },
+          {
+            "window": 4,
+            "latency_s": 5.212,
+            "input_tokens": 4726,
+            "output_tokens": 291,
+            "cost_usd": 0.024724,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is visible in close-up and is wearing a respirator mask with a valve. Their hands are out of frame, so gloves can't be judged. Their upper body is visible, and they are wearing a dark jacket over a white hoodie, not a coverall."
+            }
+          },
+          {
+            "window": 5,
+            "latency_s": 6.34,
+            "input_tokens": 4729,
+            "output_tokens": 415,
+            "cost_usd": 0.027216,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "There is one person, seen in profile. A white mask hangs by its ear loops below the chin, so it doesn't cover the nose or mouth. The hands can't be seen clearly, so gloves couldn't be judged. The person seems to be wearing a dark jacket over a light blue hood, not a protective coverall, but only the upper body is visible, so this call is less certain."
+            }
+          },
+          {
+            "window": 6,
+            "latency_s": 5.709,
+            "input_tokens": 4726,
+            "output_tokens": 290,
+            "cost_usd": 0.024704,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is visible. His mask is pulled down under his chin, so his nose and mouth are uncovered (one ear loop shows). The hand I can see has a white disposable glove on. He has a dark jacket over a white hoodie and no coverall."
+            }
+          },
+          {
+            "window": 7,
+            "latency_s": 5.247,
+            "input_tokens": 4723,
+            "output_tokens": 273,
+            "cost_usd": 0.024352,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is visible. The mask is pulled down to the chin and does not cover the nose or mouth. He is wearing clear gloves. He has a dark jacket over a light hoodie, not a coverall."
+            }
+          },
+          {
+            "window": 8,
+            "latency_s": 5.489,
+            "input_tokens": 4723,
+            "output_tokens": 294,
+            "cost_usd": 0.024772,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is visible in profile. Their face is uncovered, so they are not wearing a mask. They have on a dark jacket over a white hoodie, not a coverall. Their hands are out of frame, so gloves can't be judged. The scene looks like an indoor room, not a factory floor."
+            }
+          },
+          {
+            "window": 9,
+            "latency_s": 5.733,
+            "input_tokens": 4726,
+            "output_tokens": 358,
+            "cost_usd": 0.026064,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is clearly visible in close-up profile. He has no mask, and his nose and mouth are uncovered. His hands are out of frame, so gloves can't be judged. He has on a dark jacket over a light hoodie, not a coverall. The scene looks like an indoor room, not a factory floor."
+            }
+          },
+          {
+            "window": 10,
+            "latency_s": 5.362,
+            "input_tokens": 4723,
+            "output_tokens": 298,
+            "cost_usd": 0.024852,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One man is visible. His face is clearly bare, so he has no mask. He is wearing an olive jacket over a white hoodie and T-shirt, not a coverall. His bare forearm reaches toward the right edge, but his hand is out of frame, so gloves can't be judged."
+            }
+          },
+          {
+            "window": 11,
+            "latency_s": 6.475,
+            "input_tokens": 4726,
+            "output_tokens": 401,
+            "cost_usd": 0.026924,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": true,
+              "coverall_violation": true,
+              "notes": "One person is visible, but only the arms and torso are in frame. The face can't be seen, so the mask can't be judged and isn't counted. One hand has a clear disposable glove on it. The other hand, behind it, looks bare, so the person seems to be putting gloves on. The person is wearing a green jacket with the sleeves rolled up, showing bare forearms, plus regular trousers, not a coverall."
+            }
+          },
+          {
+            "window": 12,
+            "latency_s": 6.549,
+            "input_tokens": 4723,
+            "output_tokens": 431,
+            "cost_usd": 0.027512,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": true,
+              "coverall_violation": true,
+              "notes": "One person is partly visible in a close-up. Their face is out of frame, so the mask can't be judged. Both hands are bare and holding a white tissue or cloth, so gloves are missing. They appear to be wearing ordinary clothes (a green long-sleeve top and light-colored trousers) rather than a coverall. Only part of the body is visible, so the coverall call is less certain. The setting looks like a home, not a factory floor."
+            }
+          },
+          {
+            "window": 13,
+            "latency_s": 5.6,
+            "input_tokens": 4726,
+            "output_tokens": 354,
+            "cost_usd": 0.025984,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": true,
+              "coverall_violation": true,
+              "notes": "One person is partly visible from the side. Both hands and forearms are bare, so no gloves. They are wearing a green shirt with rolled-up sleeves and light jeans, not a coverall. Their face is out of frame, so the mask can't be judged. The setting looks like a home hallway rather than a factory floor."
+            }
+          },
+          {
+            "window": 14,
+            "latency_s": 5.061,
+            "input_tokens": 4720,
+            "output_tokens": 329,
+            "cost_usd": 0.02546,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": true,
+              "coverall_violation": true,
+              "notes": "One person is partly visible: an arm, both hands and the legs. The hands are bare, so gloves are missing. The person is wearing a green jacket with the sleeve pushed up, showing a bare forearm, and grey sweatpants rather than a coverall. The face is out of frame, so mask use can't be judged."
+            }
+          },
+          {
+            "window": 15,
+            "latency_s": 6.426,
+            "input_tokens": 4723,
+            "output_tokens": 428,
+            "cost_usd": 0.027452,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": false,
+              "gloves_violation": true,
+              "coverall_violation": true,
+              "notes": "One person is partly visible: arms, hands and some of the legs. Both hands are bare, so gloves are missing. The person seems to be wearing a separate olive jacket with the sleeves pushed up, showing the forearms, and light-colored trousers. That does not look like a coverall, but only part of the body is in frame, so this call is less certain. The face is out of frame, so the mask can't be judged."
+            }
+          },
+          {
+            "window": 16,
+            "latency_s": 4.455,
+            "input_tokens": 4729,
+            "output_tokens": 232,
+            "cost_usd": 0.023556,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One man is seen close up in profile. His face is uncovered, so he has no mask on. He is wearing an olive jacket over a light hoodie, not a coverall. His hands are out of frame, so gloves can't be judged. The setting looks like an indoor room with a door, not a factory floor."
+            }
+          },
+          {
+            "window": 17,
+            "latency_s": 5.208,
+            "input_tokens": 4726,
+            "output_tokens": 294,
+            "cost_usd": 0.024784,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is shown in close-up profile. His face is uncovered, so there is no mask. His hands are out of frame, so gloves can't be judged. He is wearing a casual olive jacket over a light hoodie and white T-shirt, not a coverall."
+            }
+          },
+          {
+            "window": 18,
+            "latency_s": 5.242,
+            "input_tokens": 4726,
+            "output_tokens": 307,
+            "cost_usd": 0.025044,
+            "raw": {
+              "people_visible": 1,
+              "mask_violation": true,
+              "gloves_violation": false,
+              "coverall_violation": true,
+              "notes": "One person is shown in a close-up profile. Their face is uncovered, so there is no mask. Their hands are out of frame, so gloves can't be judged. They're wearing an olive jacket over a light hoodie and a white T-shirt, not a coverall. The setting looks like an indoor room rather than a factory floor."
+            }
+          }
+        ],
+        "total_latency_s": 106.981,
+        "seconds_of_video_per_second": 0.342,
+        "total_cost_usd": 0.4828
+      }
+    }
+  ]
+}

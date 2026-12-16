@@ -25,6 +25,11 @@ Rules for the report:
 - Refer to individual incidents by their event ID (e.g. EVT-0003) and track number.
 - Track numbers are anonymous IDs from a video tracker, not identities. Never guess who a person is.
 - If there are no events, say the shift had no recorded violations and stop.
+- How to read the data: `required_gear` maps each item to the body part that must be visible
+  before a missing item counts (face for mask, hands for gloves). `null` means the whole person
+  is the evidence, which is intended for coverall. `closed_by` is how an event ended:
+  `gear_seen` (the item was seen again), `track_lost` (the person left view) or `end_of_video`
+  (still open when the footage ended). These are settings, not problems to report.
 - If a pattern is suggested by the data (the same track repeating, one item dominating,
   a time cluster), describe it and say it is an observation from this footage only.
 

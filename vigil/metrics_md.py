@@ -186,19 +186,36 @@ def render(art: Path) -> str:
         y, v = cmp_["yolo"], cmp_["vlm"]
         out += [f"{cmp_['n_windows']} windows of {cmp_['window_s']} s over {cmp_['video_seconds']} s of video. "
                 f"Each system answers \"was anyone missing item X in this window?\".", "",
-                "| system | accuracy | precision | recall | F1 | seconds of video per second | cost (USD) |",
+                "| system | accuracy | precision | recall | F1 | seconds of video per second | estimated API cost (USD) |",
                 "|---|---:|---:|---:|---:|---:|---:|"]
         for name, s in ((f"YOLO + rules (`{Path(y['weights']).name}`)", y),
                         (f"VLM zero-shot (`{v['model']}`, {v['frames_per_window']} frame/window)", v)):
             a = s["scores"]["all"]
             out.append(f"| {name} | {_f(a['accuracy'])} | {_f(a['precision'])} | {_f(a['recall'])} | {_f(a['f1'])} "
                        f"| {_f(s['realtime_factor'], 2)} | {_f(s['cost_usd'], 4)} |")
-        out += ["", f"VLM cost extrapolates to about ${_f(v.get('cost_per_video_hour_usd'), 2)} per hour of video "
-                f"at the configured prices {v['prices_per_mtok']} USD/MTok (in/out).", "",
+        out += ["", f"At API prices ({v['prices_per_mtok'][0]} / {v['prices_per_mtok'][1]} USD per million input / "
+                f"output tokens) the VLM would cost about ${_f(v.get('cost_per_video_hour_usd'), 2)} per hour of video; "
+                f"YOLO runs locally at no per-call cost."
+                + (" These are estimates: this run used a Claude account through `claude -p`, so nothing was charged."
+                   if v.get("backend") == "claude_code" else ""), "",
                 "Per item (F1):", "", "| item | YOLO | VLM |", "|---|---:|---:|"]
         for it in cmp_["items"]:
             out.append(f"| {it} | {_f(y['scores'][it]['f1'])} | {_f(v['scores'][it]['f1'])} |")
         out.append("")
+        out += ["Per item, window level:", "", "| item | system | TP | FP | FN | precision | recall |",
+                "|---|---|---:|---:|---:|---:|---:|"]
+        for it in cmp_["items"]:
+            for name, sc in (("YOLO", y["scores"][it]), ("VLM", v["scores"][it])):
+                out.append(f"| {it} | {name} | {sc['tp']} | {sc['fp']} | {sc['fn']} | {_f(sc['precision'])} | {_f(sc['recall'])} |")
+        out.append("")
+        notes = ["These are the 9 tuning clips: Vigil's rules were adjusted on them and the VLM's were not, "
+                 "which favours Vigil."]
+        if v.get("backend") == "claude_code":
+            notes.append("The VLM ran through `claude -p` on a Claude account, so its time includes starting the "
+                         "command line for every request, and its cost column is the API price of the same tokens.")
+        if y.get("note"):
+            notes.append(f"YOLO: {y['note']} It ran on CPU at 960 px; see section 3 for detector-only speed.")
+        out += [" ".join(notes), ""]
     else:
         out.append(_missing("python scripts/vlm_compare.py --clips clips/"))
     return "\n".join(out)
