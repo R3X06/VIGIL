@@ -31,7 +31,70 @@ Weights `runs/vigil/yolov8s_ppe/weights/best.pt` (sha256 `3392d9d3a2c7e5d5`), sp
 
 ## 2. Violation events (hand-labelled clips)
 
-_Not run yet. Produce it with:_ `python scripts/run_video.py clips/ && python scripts/eval_events.py`
+9 clips. A predicted event matches a labelled one of the same item at temporal IoU ≥ 0.3 (one-to-one). Rules: open after 8 missing frames, close after 8 present frames.
+
+| item | TP | FP | FN | precision | recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| mask | 4 | 3 | 0 | 0.571 | 1.000 | 0.727 |
+| gloves | 3 | 16 | 1 | 0.158 | 0.750 | 0.261 |
+| coverall | 4 | 31 | 0 | 0.114 | 1.000 | 0.205 |
+| **all** | 11 | 50 | 1 | 0.180 | 0.917 | 0.301 |
+
+Errors, for inspection:
+
+| clip | kind | item | start s | end s |
+|---|---|---|---:|---:|
+| pexels_31522468 | FP | coverall | 0.0 | 6.6 |
+| pexels_31522468 | FP | coverall | 7.8 | 8.3 |
+| pexels_31522468 | FP | coverall | 9.7 | 10.9 |
+| pexels_31522468 | FP | coverall | 11.5 | 13.7 |
+| pexels_31522468 | FP | coverall | 14.4 | 16.5 |
+| pexels_31522468 | FP | coverall | 16.6 | 23.4 |
+| pexels_31522469 | FP | coverall | 0.1 | 1.4 |
+| pexels_31522469 | FP | coverall | 0.5 | 0.8 |
+| pexels_31522469 | FP | coverall | 4.8 | 5.3 |
+| pexels_31522469 | FP | coverall | 5.8 | 13.4 |
+| pexels_31522469 | FP | coverall | 13.8 | 18.1 |
+| pexels_31522469 | FP | coverall | 18.9 | 21.7 |
+| pexels_6197562 | FP | coverall | 0.0 | 4.2 |
+| pexels_6197562 | FP | gloves | 1.4 | 4.0 |
+| pexels_6197562 | FP | coverall | 4.3 | 5.0 |
+| pexels_6197562 | FP | gloves | 6.2 | 7.8 |
+| pexels_6197562 | FP | gloves | 9.0 | 9.6 |
+| pexels_6197562 | FP | coverall | 10.2 | 10.5 |
+| pexels_6197562 | FP | gloves | 10.8 | 12.0 |
+| pexels_6197562 | FP | gloves | 13.0 | 14.9 |
+| pexels_6197562 | FP | gloves | 15.0 | 15.4 |
+| pexels_6197562 | FP | coverall | 15.6 | 28.1 |
+| pexels_6197562 | FP | gloves | 19.8 | 20.3 |
+| pexels_6197562 | FP | gloves | 22.6 | 22.9 |
+| pexels_6197562 | FP | gloves | 25.2 | 26.6 |
+| pexels_6197562 | FP | coverall | 26.9 | 28.7 |
+| pexels_7450273 | FP | gloves | 2.3 | 6.7 |
+| pexels_8460397 | FP | coverall | 6.4 | 15.6 |
+| pexels_8540030 | FP | coverall | 0.0 | 4.2 |
+| pexels_8540030 | FP | coverall | 0.0 | 4.3 |
+| pexels_8540030 | FP | gloves | 2.8 | 3.7 |
+| pexels_8540030 | FP | mask | 3.6 | 4.3 |
+| pexels_8540030 | FP | mask | 4.9 | 7.7 |
+| pexels_8540030 | FP | coverall | 6.4 | 7.4 |
+| pexels_8540030 | FP | coverall | 6.5 | 8.2 |
+| pexels_8540030 | FP | coverall | 10.8 | 19.8 |
+| pexels_8540030 | FP | coverall | 10.9 | 12.4 |
+| pexels_8540030 | FP | coverall | 13.0 | 13.7 |
+| pexels_8540030 | FP | gloves | 15.8 | 19.8 |
+| pexels_8540030 | FP | coverall | 17.0 | 19.8 |
+| pexels_8944982 | FP | coverall | 0.0 | 1.8 |
+| pexels_8944982 | FP | gloves | 0.5 | 10.1 |
+| pexels_8944982 | FP | coverall | 2.2 | 9.2 |
+| pexels_8944982 | FP | coverall | 9.7 | 13.6 |
+| pexels_8944982 | FP | gloves | 11.2 | 14.4 |
+| pexels_9898437 | FP | gloves | 0.0 | 16.3 |
+| pexels_9898437 | FP | coverall | 1.6 | 2.6 |
+| pexels_9898437 | FP | gloves | 1.6 | 2.6 |
+| pexels_9898437 | FP | mask | 8.1 | 19.6 |
+| pexels_9898437 | FP | coverall | 19.5 | 36.6 |
+| pexels_7450273 | missed | gloves | 2.3 | 17.1 |
 
 ## 3. Speed
 
