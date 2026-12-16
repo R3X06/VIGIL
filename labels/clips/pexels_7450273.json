@@ -1,0 +1,9 @@
+{
+  "clip": "pexels_7450273.mp4",
+  "duration_s": 17.1,
+  "violations": [
+    {"item": "mask", "start_s": 4.5, "end_s": 17.1, "person": "A"},
+    {"item": "coverall", "start_s": 0.0, "end_s": 17.1, "person": "A"},
+    {"item": "gloves", "start_s": 2.3, "end_s": 17.1, "person": "A"}
+  ]
+}

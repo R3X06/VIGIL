@@ -6,7 +6,7 @@ __pycache__/
 # Large or generated
 datasets/
 runs/
-clips/
+/clips/
 *.pt
 *.onnx
 

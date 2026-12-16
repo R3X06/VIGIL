@@ -1,0 +1,9 @@
+{
+  "clip": "pexels_8460397.mp4",
+  "duration_s": 15.6,
+  "violations": [
+    {"item": "coverall", "start_s": 0.0, "end_s": 6.0, "person": "A", "note": "suit open, shirt visible; zipped from 6 s, hood never raised (not modelled)"},
+    {"item": "mask", "start_s": 0.0, "end_s": 15.6, "person": "A"},
+    {"item": "gloves", "start_s": 0.0, "end_s": 15.6, "person": "A"}
+  ]
+}
