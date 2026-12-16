@@ -1,0 +1,8 @@
+{
+  "clip": "pexels_9894921.mp4",
+  "duration_s": 23.0,
+  "violations": [
+    {"item": "mask", "start_s": 9.0, "end_s": 23.0, "person": "A"}
+
+  ]
+}
